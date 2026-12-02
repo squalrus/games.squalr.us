@@ -5,7 +5,7 @@ This repo holds two separate websites, each a standalone Vite + React app with i
 | Folder | Site | Deploy workflow |
 |---|---|---|
 | [`apps/squalrus/`](apps/squalrus/) | [games.squalr.us](https://games.squalr.us): the Squalrus Games studio site | `.github/workflows/azure-static-web-apps-jolly-cliff-050e71a1e.yml` |
-| `apps/chogots/` | chogots.com: the Chogots site (coming soon) | — |
+| [`apps/chogots/`](apps/chogots/) | [chogots.com](https://chogots.com): the Chogots site, with live chogots and community totals | Committed by Azure when the Static Web App is connected (`app_location: apps/chogots`) |
 
 Each workflow builds only its own folder and only runs when that folder (or the workflow) changes.
 

@@ -1,0 +1,16 @@
+# Changelog — chogots.com
+
+User-visible changes, newest first. Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format and [semver](https://semver.org/) versioning.
+
+## [0.1.0] — 2026-12-02
+
+### Added
+
+- **chogots.com.** A new site just for Chogots, separate from games.squalr.us: a hero with the game's tagline and device-aware Google Play links (the Play listing on Android, the open-testing opt-in elsewhere), a game overview with all seven species and what you do in the game (current to Chogots v0.60), and a "Hatch one." call to action. It uses the game's look and type: cream and bark-brown ink, Silkscreen and Chivo, and the floating pixel-art background from games.squalr.us. (`src/pages/Home.jsx`, `src/components/`, `src/style.css`, `public/chogots/`)
+- **Live chogots in the yard.** Every chogot played in the last two weeks wanders a patch of grass, drawn from its species' sprite sheet and animated in JavaScript: idling, walking, hopping and napping. Point at or tap one to see its species, stage, level and age (never its name). If more are active than fit, a random sample is shown with the total. The yard turns to night from 7pm to 7am local time, when more of them nap. (`src/components/Yard.jsx`, `src/lib/yard.js`, `src/lib/species.js`)
+- **Community totals.** Chogots hatched, coins collected, minigames played, foods eaten, pets, messes made (and cleaned up), toys played with and baths, added up across every player "since launch". (`src/components/Stats.jsx`)
+- **Live data from the game's backend.** Both sections call two read-only Supabase functions with the public key, once on load and at most every five minutes while the tab is visible. Loading, empty ("Nobody's out right now") and failure states are friendly, and a failure never breaks the page: the totals hide, and the yard says it couldn't reach the chogots. (`src/lib/api.js`, `src/lib/useLiveData.js`, `.env`)
+- **Mock data for previews.** Add `?mock` (48 chogots), `?mock=300`, `?mock=0`, `?mock=error` or `?mock=loading` to any URL to see each state without the backend. (`src/lib/mock.js`)
+- **Privacy policy for Chogots** at `/privacy`: what the game and this site collect, why, how long it's kept, and how to have it deleted. (`src/pages/Privacy.jsx`)
+- **Search and sharing.** Title, description, canonical URL, a VideoGame JSON-LD block, the store feature graphic as the social preview image, the app icon as the favicon, `robots.txt` and `sitemap.xml`. (`index.html`, `public/`)
+- **Google Analytics, ready to switch on.** It loads only in production builds once `VITE_GA_ID` is set. (`src/lib/analytics.js`)
