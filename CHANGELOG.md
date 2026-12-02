@@ -2,6 +2,12 @@
 
 User-visible changes, newest first. Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format and [semver](https://semver.org/) versioning.
 
+## [0.3.5] — 2026-12-01
+
+### Changed
+
+- **Privacy policy covers Chogots' online backend.** Chogots now uploads its save, gameplay events, error reports and basic device info under a random anonymous ID (Supabase), so the policy no longer says our games send nothing. It now says, per game, what's collected and why, that analytics is always on, what chogots.com will show (anonymous chogots and community totals), how long each kind of data is kept, how to request deletion by email, and where the data is hosted. Infinity Space still collects nothing. The policy also discloses this website's Google Analytics, and subsections get their own heading style. (`src/pages/Privacy.jsx`, `src/style.css`)
+
 ## [0.3.4] — 2026-11-25
 
 ### Changed
