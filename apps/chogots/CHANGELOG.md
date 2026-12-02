@@ -2,6 +2,12 @@
 
 User-visible changes, newest first. Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format and [semver](https://semver.org/) versioning.
 
+## [0.1.1] — 2026-12-02
+
+### Changed
+
+- **Deploys only when chogots.com changes.** The Azure Static Web Apps workflow now runs only when something under `apps/chogots/` or the workflow itself changes, so games.squalr.us-only changes no longer rebuild this site. It's renamed "chogots.com deploy" to tell it apart from the games.squalr.us workflow, and uses `actions/checkout@v4` like that one. (`.github/workflows/azure-static-web-apps-ashy-cliff-0112c861e.yml`)
+
 ## [0.1.0] — 2026-12-02
 
 ### Added
