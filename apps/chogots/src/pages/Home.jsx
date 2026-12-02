@@ -11,7 +11,7 @@ import { useSeo } from '../lib/seo.js';
 
 const FEATURES = [
   {
-    icon: { name: 'creature_egg', w: 16, h: 21, scale: 3 },
+    icon: { name: 'egg_idle_a', w: 16, h: 21, scale: 3 },
     title: 'Hatch an egg',
     body: 'Tap it until it hatches. What comes out is one of seven species, picked at random, and every egg looks the same. Name it whatever you want.',
   },
@@ -21,12 +21,13 @@ const FEATURES = [
     body: 'Five needs: food, joy, rest, hygiene and love. Feed it, pet it, bathe it, toss it a toy, clean up after it. It has favorite foods, and some it won’t touch. Sometimes it gets sick. There’s medicine.',
   },
   {
-    icon: { name: 'gem_berry', w: 32, scale: 2 },
+    icon: { name: 'gem_drop', w: 32, scale: 2 },
     title: 'Two minigames',
     body: 'Gem Match and Gem Breaker pay for all of it. Each has Easy, Hard and Endless, and daily and weekly challenges hand out bonus XP.',
   },
   {
-    icon: { name: 'furnishing_beanbag', w: 32, scale: 2 },
+    // The fish tank's four frames (row 3 of the interactive furnishings sheet): the fish swim.
+    icon: { name: 'furnishings_interactive', w: 32, scale: 2, cols: 8, rows: 5, row: 3, className: 'sprite--fishtank' },
     title: 'A room of its own',
     body: 'Level-ups drop loot and the occasional blue coin. Spend those on furniture, wall and floor patterns, and skills. It actually sits on the furniture.',
   },

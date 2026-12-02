@@ -48,7 +48,9 @@ export default function SiteFooter() {
               <li key={label} className={`badge badge--${tone}`}>{label}</li>
             ))}
           </ul>
-          <span className="thanks">Thanks for playing</span>
+          <span className="thanks">
+            Thanks for playing <span className="version">· Ver {__APP_VERSION__}</span>
+          </span>
         </div>
       </div>
     </footer>

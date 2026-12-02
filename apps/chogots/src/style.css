@@ -327,6 +327,8 @@ a.px-btn--light.px-btn--outline:hover > span { background: #1c1c33; }
   z-index: 1;
 }
 
+/* The game's egg (16x21) at 3x. It idles while the yard is empty, and rocks
+   with the game's tilt frames while loading. */
 .yard-egg {
   position: absolute;
   left: 50%;
@@ -334,14 +336,23 @@ a.px-btn--light.px-btn--outline:hover > span { background: #1c1c33; }
   z-index: 1;
   width: 48px;
   height: 63px;
+  background: url(/chogots/egg_idle_a.png) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
   transform: translate(-50%, -50%);
+  animation: egg-idle 2s steps(1) infinite;
 }
 
-.yard-egg--wobble { animation: wobble 1.2s steps(2) infinite; }
+.yard-egg--wobble { animation: egg-wobble 1.2s steps(1) infinite; }
 
-@keyframes wobble {
-  0%, 100% { transform: translate(-50%, -50%) rotate(-6deg); }
-  50% { transform: translate(-50%, -50%) rotate(6deg); }
+@keyframes egg-idle {
+  0%, 100% { background-image: url(/chogots/egg_idle_a.png); }
+  50% { background-image: url(/chogots/egg_idle_b.png); }
+}
+
+@keyframes egg-wobble {
+  0%, 100% { background-image: url(/chogots/egg_tilt_l.png); }
+  25%, 75% { background-image: url(/chogots/egg_idle_a.png); }
+  50% { background-image: url(/chogots/egg_tilt_r.png); }
 }
 
 .yard-tip {
@@ -507,6 +518,16 @@ a.px-btn--light.px-btn--outline:hover > span { background: #1c1c33; }
   margin-bottom: 12px;
 }
 
+/* Fish tank on the "A room of its own" card: frames 0-3 of row 3, 32px cells at 2x. */
+.sprite--fishtank { animation: fishtank 2s steps(1) infinite; }
+
+@keyframes fishtank {
+  0% { background-position: 0 -192px; }
+  25% { background-position: -64px -192px; }
+  50% { background-position: -128px -192px; }
+  75% { background-position: -192px -192px; }
+}
+
 .feature h3 {
   margin: 0 0 8px;
   font: 700 16px/1.2 var(--f-pixel);
@@ -546,6 +567,7 @@ a.px-btn--light.px-btn--outline:hover > span { background: #1c1c33; }
 }
 
 .site-footer p { margin: 0; }
+.site-footer .version { color: #a8957f; white-space: nowrap; }
 .site-footer a { color: var(--gold); }
 .site-footer a:hover { color: var(--cream); }
 
@@ -592,5 +614,5 @@ a.px-btn--light.px-btn--outline:hover > span { background: #1c1c33; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .species-sprite, .yard-egg--wobble { animation: none; }
+  .species-sprite, .yard-egg, .yard-egg--wobble, .sprite--fishtank { animation: none; }
 }

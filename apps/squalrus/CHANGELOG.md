@@ -2,6 +2,16 @@
 
 User-visible changes, newest first. Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format and [semver](https://semver.org/) versioning.
 
+## [0.5.0] — 2026-12-02
+
+### Added
+
+- **Version in the footer.** The footer's "Thanks for playing" line now ends with the site's version ("Ver 0.5.0"), read from `package.json` at build time. (`src/components/SiteFooter.jsx`, `vite.config.js`, `src/style.css`)
+
+### Changed
+
+- **Chogots art synced with the game.** The five Gem Match gems are the game's current, brighter versions, and the egg floating through the Chogots panel is the game's new speckled egg (`egg_idle_a.png`, replacing `creature_egg.png`, which the game no longer has). (`public/chogots/`, `src/lib/pixelfield.js`)
+
 ## [0.4.0] — 2026-12-01
 
 ### Changed

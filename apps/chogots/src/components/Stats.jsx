@@ -4,12 +4,12 @@ import { formatCount } from '../lib/format.js';
 // Save-based totals count every chogot since each player installed. Event-based
 // ones (care actions) only count from the update that added analytics.
 const TILES = [
-  { key: 'chogots_hatched', label: 'chogots hatched', icon: { name: 'creature_egg', w: 16, h: 21, scale: 2 } },
+  { key: 'chogots_hatched', label: 'chogots hatched', icon: { name: 'egg_peek', w: 16, h: 21, scale: 2 } },
   { key: 'coins_collected', label: 'coins collected', icon: { name: 'item_coin', w: 8, scale: 5 } },
-  { key: 'minigames_played', label: 'minigames played', icon: { name: 'item_gem', w: 8, scale: 5 } },
+  { key: 'minigames_played', label: 'minigames played', icon: { name: 'gem_drop', w: 32, scale: 1.5 } },
   { key: 'foods_eaten', label: 'foods eaten', icon: { name: 'item_apple' } },
-  { key: 'pets', label: 'pets', icon: { name: 'creature_hatchling' } },
-  { key: 'messes_made', label: 'messes made', sub: (s) => (s.messes_cleaned != null ? `${formatCount(s.messes_cleaned)} cleaned up` : null), icon: { name: 'item_sponge' } },
+  { key: 'pets', label: 'pets', icon: { name: 'item_hand' } },
+  { key: 'messes_made', label: 'messes made', sub: (s) => (s.messes_cleaned != null ? `${formatCount(s.messes_cleaned)} cleaned up` : null), icon: { name: 'mess', w: 8, scale: 5 } },
   { key: 'toy_plays', label: 'toys played with', icon: { name: 'toy_tennis_ball', cols: 3 } },
   { key: 'baths', label: 'baths', icon: { name: 'item_soap_bar' } },
 ];
@@ -23,7 +23,7 @@ export default function Stats({ stats }) {
   if (!loading && allZero) {
     return (
       <div className="totals-empty">
-        <Sprite name="creature_egg" w={16} h={21} scale={3} />
+        <Sprite name="egg_idle_a" w={16} h={21} scale={3} />
         <p>Counting starts now. Check back once a few chogots have been fed.</p>
       </div>
     );

@@ -1039,6 +1039,11 @@ a.px-btn:active {
   color: var(--dim);
 }
 
+.thanks .version {
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
 @media (max-width: 900px) {
   .footer-inner {
     padding-left: var(--gutter);
