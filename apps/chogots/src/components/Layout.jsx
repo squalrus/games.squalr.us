@@ -51,7 +51,7 @@ export default function Layout() {
         <div className="site-footer-inner">
           <p>
             Chogots is made by <a href="https://games.squalr.us">Squalrus Games</a> in Seattle.
-            <br />© {year} SQUALRUS GAMES LLC
+            <br />© {year} SQUALRUS GAMES LLC <span className="version">· v{__APP_VERSION__}</span>
           </p>
           <nav className="footer-links" aria-label="Footer">
             <Link to="/privacy">Privacy</Link>

@@ -23,4 +23,4 @@ npm run dev
 
 ## Shared assets
 
-The sites don't share code or files. Where both need the same thing (the Chogots art in `public/chogots/`), each keeps its own copy. The art's source of truth is the Chogots game repo; re-copy it into whichever site needs it when it changes there.
+The sites don't share code or files. Where both need the same thing (the Chogots art in `public/chogots/`), each keeps its own copy. The art's source of truth is the Chogots game repo's `Assets/Art/Chogots/Generated/` (take it from that repo's `main`). Files keep the game's names, so a re-sync is a straight copy: `cmp` each site's `public/chogots/*.png` against the game's file of the same name, and copy over what changed. When the game drops or renames a sprite, update the code that references it.

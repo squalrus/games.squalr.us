@@ -2,6 +2,19 @@
 
 User-visible changes, newest first. Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format and [semver](https://semver.org/) versioning.
 
+## [0.2.0] — 2026-12-02
+
+### Added
+
+- **Version in the footer.** The footer's copyright line now ends with the site's version ("v0.2.0"), read from `package.json` at build time. (`src/components/Layout.jsx`, `vite.config.js`, `src/style.css`)
+- **More of the game's art, ready to use.** The egg's hatch frames (idle, tilt, crack, split, peek, open, and the two shell halves), a mess, a fly, the junk pile, trash bag and box, the petting hand, the wall clock, the interactive furnishings sheet, and the bed and pillow icons. The rest stay available for later icon changes. (`public/chogots/`)
+- **Truer icons for the totals and game cards.** "Chogots hatched" shows a chogot peeking out of its egg, "pets" the game's petting hand, "messes made" an actual mess, and "minigames played" and the "Two minigames" card one of the new gems. The "A room of its own" card shows the fish tank, with its fish swimming (still when reduced motion is on). (`src/components/Stats.jsx`, `src/pages/Home.jsx`, `src/style.css`)
+
+### Changed
+
+- **Chogots art synced with the game.** The Gem Match gems are the game's current, brighter versions, and the egg is the game's new speckled egg everywhere: the "chogots hatched" total, the "Hatch an egg" card, the floating hero background and the empty yard. (`public/chogots/`, `src/components/Stats.jsx`, `src/pages/Home.jsx`, `src/lib/pixelfield.js`)
+- **The yard's egg rocks with the game's own frames.** While the yard loads, the egg tilts left and right using the game's tilt frames instead of a CSS rotation, and it idles between its two idle frames when nobody's out. (`src/components/Yard.jsx`, `src/style.css`)
+
 ## [0.1.1] — 2026-12-02
 
 ### Changed

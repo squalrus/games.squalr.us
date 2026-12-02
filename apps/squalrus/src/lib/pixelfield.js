@@ -29,7 +29,7 @@ var SPRITES = [
   { name: 'creature_sprout_stage2', frame: 16, anims: CREATURE_ANIMS, scales: [3, 4], weight: 2 },
   { name: 'creature_hatchling', scales: [3, 4], weight: 1 },
   { name: 'creature_sprout', scales: [3, 4], weight: 1 },
-  { name: 'creature_egg', scales: [3], weight: 1 },
+  { name: 'egg_idle_a', scales: [3], weight: 1 },
   { name: 'item_gem', scales: [3, 4], weight: 1 },
   { name: 'item_apple', scales: [2, 3], weight: 1 },
   { name: 'item_banana', scales: [2, 3], weight: 1 },

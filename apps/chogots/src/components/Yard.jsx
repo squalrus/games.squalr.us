@@ -89,7 +89,7 @@ export default function Yard({ chogots, stats }) {
       >
         <canvas ref={canvasRef} className="yard-canvas" aria-hidden="true"></canvas>
         {empty && (
-          <img className={`yard-egg${status === 'loading' ? ' yard-egg--wobble' : ''}`} src="/chogots/creature_egg.png" alt="" />
+          <span className={`yard-egg${status === 'loading' ? ' yard-egg--wobble' : ''}`} aria-hidden="true"></span>
         )}
         {tip && (
           <div className="yard-tip" style={{ left: tip.x, top: tip.y }} role="status">
