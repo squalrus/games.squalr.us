@@ -28,7 +28,6 @@ Tracks future features, improvements, and known bugs for chogots.com. Items here
 | Item | Effort | Value |
 |---|---|---|
 | [Check the live sections against real data](#check-the-live-sections-against-real-data) | S | H |
-| [Deploy only when chogots.com changes](#deploy-only-when-chogotscom-changes) | S | M |
 
 ### Known issues
 
@@ -46,11 +45,6 @@ No open limitations.
 **Type:** improvement
 **Why** — Until the two Supabase functions (`get_showcase_chogots`, `get_site_stats`) are applied, the site has only been seen with `?mock` data and its fallbacks. The real responses may differ in shape or size from the mock.
 **Notes:** After applying the SQL, load chogots.com without `?mock` and check: the yard draws real chogots with the right species and stage, the caption count matches `active_chogots`, the totals tiles show sensible numbers, and no totals number overflows its tile (the fix sizes the number to the tile width; check a narrow window too). Expect empty data at first, since Editor saves are filtered out: the yard should say "Nobody's out right now" and Totals "Counting starts now".
-
-### Deploy only when chogots.com changes
-**Type:** improvement
-**Why** — The workflow Azure commits when the Static Web App is connected to GitHub has no path filters, so it rebuilds and redeploys chogots.com on every push to `main`, including games.squalr.us-only changes.
-**Notes:** Once Azure has committed its `azure-static-web-apps-*.yml` to `main`, add `paths: ["apps/chogots/**", "<that workflow file>"]` to its `push` and `pull_request` triggers, matching the games.squalr.us workflow. Check its `app_location` is `apps/chogots` and `output_location` is `dist`.
 
 ### Google Analytics measurement ID
 **Type:** feature
