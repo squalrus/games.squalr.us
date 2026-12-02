@@ -70,7 +70,7 @@ On Chad's personal profile, add an Experience entry: **Founder & CEO**, company 
 
 ## 3. First posts
 
-Post these a few days apart. Attach an image to each one, because LinkedIn ranks image posts higher. Good sources are the cover PNG and Chogots sprites from `public/chogots/` scaled up in whole multiples (8× = 128px). Don't put a link in the post body: LinkedIn shows fewer people posts with links, so put the link in the first comment instead.
+Post these a few days apart. Attach an image to each one, because LinkedIn ranks image posts higher. Good sources are the cover PNG and Chogots sprites from `apps/squalrus/public/chogots/` scaled up in whole multiples (8× = 128px). Don't put a link in the post body: LinkedIn shows fewer people posts with links, so put the link in the first comment instead.
 
 **Post 1: Hello**
 
@@ -116,7 +116,7 @@ In development for Android, Xbox, and Steam. Dates TBD, because we'd rather be r
 
 ## Regenerating the assets
 
-- **Logo:** `python docs/linkedin/render_logo.py` draws [`public/press/squalrus-mark.svg`](../public/press/squalrus-mark.svg) pixel-exact onto Void (`#050C11`). The mark is 16 px with 2 px of clear space on each side, so the canvas is 20 mark-pixels: 300 px is a 15× scale and 400 px is 20×, both whole numbers as the press kit requires.
+- **Logo:** `python docs/linkedin/render_logo.py` draws [`apps/squalrus/public/press/squalrus-mark.svg`](../apps/squalrus/public/press/squalrus-mark.svg) pixel-exact onto Void (`#050C11`). The mark is 16 px with 2 px of clear space on each side, so the canvas is 20 mark-pixels: 300 px is a 15× scale and 400 px is 20×, both whole numbers as the press kit requires.
 - **Cover:** edit [`linkedin/cover.html`](linkedin/cover.html), then:
 
   ```powershell

@@ -4,7 +4,7 @@
 
 This is the canonical reference for marketing/store copy: name, tagline, descriptions at various lengths, genre/tags, asset references, and legal links. When writing a store listing, press kit, or any external-facing text, pull from here rather than re-deriving it — and if you change the copy somewhere external (a store listing, the marketing site), update this file to match so it stays the single source of truth.
 
-The current canonical headline/subhead below are live today on the marketing site (`src/pages/Home.jsx`) and the press kit (`src/pages/Press.jsx`) — keep this file and those pages in sync; if one changes, update the others.
+The current canonical headline/subhead below are live today on the marketing site (`apps/squalrus/src/pages/Home.jsx`) and the press kit (`apps/squalrus/src/pages/Press.jsx`) — keep this file and those pages in sync; if one changes, update the others.
 
 Last synced with the game at **Chogots v0.51.0** (2026-10-14). To catch up after later releases, read the [Play release notes](https://github.com/squalrus/chogots/tree/main/store-listing/release-notes) newer than that version — they're already written for players.
 
@@ -87,7 +87,7 @@ The game uses **Silkscreen** (titles, labels, numbers) and **Chivo** (body copy)
 
 - **Privacy policy:** <https://games.squalr.us/privacy>
 - **Support / contact:** <https://games.squalr.us/support> (routes to `games@squalr.us`)
-- Both pages already cover Chogots alongside Infinity Space (`src/pages/Privacy.jsx`, `src/pages/Support.jsx`) — paste these exact URLs rather than re-typing or guessing a path.
+- Both pages already cover Chogots alongside Infinity Space (`apps/squalrus/src/pages/Privacy.jsx`, `apps/squalrus/src/pages/Support.jsx`) — paste these exact URLs rather than re-typing or guessing a path.
 - Chogots saves locally on-device via Unity's `PlayerPrefs`/persistent data path (see [chogots/docs/SAVE_FORMAT.md](https://github.com/squalrus/chogots/blob/main/docs/SAVE_FORMAT.md)); no account or cloud save exists yet. Share uses Android's share sheet and sends nothing on its own. **Keep this file's claim and the actual code in sync** — if cloud save, ads, or analytics ever ship, this paragraph and the live privacy policy both need to be rewritten before the next release.
 
 ## Asset References
@@ -96,14 +96,14 @@ Binaries on the site are copies; the chogots repo holds the sources. Re-copy the
 
 | Asset | Source (chogots repo) | On the site | Status |
 |---|---|---|---|
-| App icon (512×512) | `Assets/Art/Chogots/app_icon.png` | `public/press/chogots-app-icon.png` (press kit) | In use |
-| Feature graphic / key art (1024×500) | `store-listing/feature_graphic_1024x500.png` | `public/press/chogots-feature-graphic.png` (press kit) | In use |
-| Logo (640×400, transparent, pale wordmark — dark backgrounds only) | `Assets/Art/Chogots/splash_logo.png` | `public/press/chogots-logo.png` (press kit) | In use |
-| In-game sprites (species sheets, food, toys, furniture, gems, coins) | `Assets/Art/Chogots/Generated/*.png` (generated from code — `ChogotsItemArt.cs`, `ChogotsSpeciesArt.cs`, etc.) | `public/chogots/` — the homepage's species row and the Chogots panel's floating background (`src/lib/pixelfield.js`) | In use |
+| App icon (512×512) | `Assets/Art/Chogots/app_icon.png` | `apps/squalrus/public/press/chogots-app-icon.png` (press kit) | In use |
+| Feature graphic / key art (1024×500) | `store-listing/feature_graphic_1024x500.png` | `apps/squalrus/public/press/chogots-feature-graphic.png` (press kit) | In use |
+| Logo (640×400, transparent, pale wordmark — dark backgrounds only) | `Assets/Art/Chogots/splash_logo.png` | `apps/squalrus/public/press/chogots-logo.png` (press kit) | In use |
+| In-game sprites (species sheets, food, toys, furniture, gems, coins) | `Assets/Art/Chogots/Generated/*.png` (generated from code — `ChogotsItemArt.cs`, `ChogotsSpeciesArt.cs`, etc.) | `apps/squalrus/public/chogots/` — the homepage's species row and the Chogots panel's floating background (`apps/squalrus/src/lib/pixelfield.js`) | In use |
 | Store screenshots | `store-listing/screenshots/` | Not used | **Stale** — captured at v0.27, before the 0.34–0.36 redesign. Recapture before using anywhere. |
 | Store release notes | `store-listing/release-notes/vX.Y.Z.txt` | — | Player-facing changelog, a good source for "what's new" copy |
 | Design source | [chogots/docs/GAME_DESIGN.md](https://github.com/squalrus/chogots/blob/main/docs/GAME_DESIGN.md) (screens, palette, type), [chogots/docs/GEM_MATCH.md](https://github.com/squalrus/chogots/blob/main/docs/GEM_MATCH.md) (minigame), [chogots/docs/systems/](https://github.com/squalrus/chogots/tree/main/docs/systems) (per-system docs) | — | Living docs |
-| Marketing site source | — | `src/pages/Home.jsx` (Chogots section, `#chogots`), `src/pages/Press.jsx` (game card, Chogots art), `src/lib/pixelfield.js` + `PixelBackground.jsx` (panel background), `style.css` `.panel--chogots` / `.species` rules | Live |
+| Marketing site source | — | `apps/squalrus/src/pages/Home.jsx` (Chogots section, `#chogots`), `apps/squalrus/src/pages/Press.jsx` (game card, Chogots art), `apps/squalrus/src/lib/pixelfield.js` + `PixelBackground.jsx` (panel background), `style.css` `.panel--chogots` / `.species` rules | Live |
 
 ## Platform Availability (keep in sync with `Home.jsx`'s Chogots section stat row)
 
