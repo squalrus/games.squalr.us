@@ -2,6 +2,14 @@
 
 User-visible changes, newest first. Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format and [semver](https://semver.org/) versioning.
 
+## [0.4.0] — 2026-12-01
+
+### Changed
+
+- **The site moved to `apps/squalrus/`.** The repo now holds two separate sites, games.squalr.us and (coming next) chogots.com, each in its own folder with its own dependencies, version and changelog. Nothing visible changes: the built site is byte-for-byte the same. File paths in earlier entries are relative to this folder. (`apps/squalrus/`, `README.md`, `CLAUDE.md`)
+- **Deploys only when this site changes.** The Azure Static Web Apps workflow now builds `apps/squalrus` and runs only when something under it, or the workflow itself, changes. It keeps the same Azure resource, domain and deployment token. (`.github/workflows/azure-static-web-apps-jolly-cliff-050e71a1e.yml`)
+- **Docs point at the new paths.** The game bios, the LinkedIn kit and its logo script and cover now use `apps/squalrus/` paths. (`docs/`)
+
 ## [0.3.5] — 2026-12-01
 
 ### Changed

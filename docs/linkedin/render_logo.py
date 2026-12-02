@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
-SVG = ROOT / 'public' / 'press' / 'squalrus-mark.svg'
+SVG = ROOT / 'apps' / 'squalrus' / 'public' / 'press' / 'squalrus-mark.svg'
 OUT = Path(__file__).resolve().parent
 VOID = '#050c11'
 
