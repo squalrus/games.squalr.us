@@ -12,3 +12,9 @@ Run npm commands from the site's folder. Don't add shared packages or workspaces
 Each site has its own version, in its `package.json` (the `"version"` field), and its own `CHANGELOG.md`. A change bumps the version and adds a CHANGELOG entry for each site it touches.
 
 Branches and PRs are named after the site and version: `squalrus-v0.4.0`, `chogots-v0.1.0`. A change to repo-level files only (root README, CLAUDE.md, `docs/`) rides along with the next site release.
+
+## Working with the backlog
+
+Each site has its own `BACKLOG.md` (`apps/squalrus/BACKLOG.md`, `apps/chogots/BACKLOG.md`) tracking proposed work. Items are candidates, not commitments.
+
+When shipping a backlog item: branch off `main` as `<site>-vX.Y.Z`, move the entry to that site's CHANGELOG.md, bump `version` in that site's package.json, build, commit, push, then open a PR with `gh pr create`. Requires [GitHub CLI](https://cli.github.com) installed and authenticated (`gh auth login`).
