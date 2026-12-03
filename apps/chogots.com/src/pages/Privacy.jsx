@@ -12,7 +12,7 @@ export default function Privacy() {
     <article className="doc">
       <div className="crumb"><Link to="/">Chogots</Link> ▸ Legal</div>
       <h1>Privacy Policy</h1>
-      <p className="doc-meta">Last updated: December 3, 2026 (leaderboard boards)</p>
+      <p className="doc-meta">Last updated: December 3, 2026 (inactive players, email deletion)</p>
 
       <p>SQUALRUS GAMES LLC ("we", "us") makes Chogots (the "Game") and runs chogots.com (this "Website"). This policy explains what the Game and this Website collect, why, how long we keep it, and how to turn it off or have it deleted. For our other games, see the <a href="https://games.squalr.us/privacy">Squalrus Games privacy policy</a>.</p>
 
@@ -91,15 +91,16 @@ export default function Privacy() {
         <li><strong>Gameplay events and error reports:</strong> 90 days. Daily totals made from them (for example, "foods eaten that day") contain no IDs and are kept indefinitely.</li>
         <li><strong>Messages:</strong> 30 days.</li>
         <li><strong>Gifts:</strong> 30 days from when they're sent, opened or not.</li>
-        <li><strong>Friend requests:</strong> a request nobody answers expires after 14 days.</li>
+        <li><strong>Friend requests:</strong> a request nobody answers, or one that's declined, is deleted after 14 days.</li>
         <li><strong>Everything:</strong> until you turn Online off, which deletes it, as described above.</li>
-        <li><strong>Reinstalling:</strong> uninstalling Chogots or clearing its app data removes the anonymous ID from your device. Reinstalling creates a new one, and data stored under the old ID is no longer linked to your device.</li>
+        <li><strong>If you stop playing:</strong> when Chogots hasn't connected for 180 days, everything stored under your anonymous ID is deleted, including the ID itself. Your share of community totals is kept, anonymously. If you come back later, your chogot on your device carries on under a new ID, and you'd need to re-add friends.</li>
+        <li><strong>Reinstalling:</strong> uninstalling Chogots or clearing its app data removes the anonymous ID from your device. Reinstalling creates a new one, and data stored under the old ID is deleted after 180 days, as above.</li>
       </ul>
 
       <h2>Deleting your data</h2>
       <ul>
         <li><strong>In the app:</strong> turn Settings → Online off. That deletes your online data, as described above.</li>
-        <li><strong>By email:</strong> if you can't use the app (for example, you've uninstalled it), email <a href="mailto:games@squalr.us">games@squalr.us</a> with the subject "Delete my Chogots data". Include the short ID shown when you turn Online off ("your id") if you have it. Otherwise, give details that help us find your chogot, such as its name and species and roughly when you last played. We'll delete your data and confirm by email.</li>
+        <li><strong>By email:</strong> if you can't use the app (for example, you've uninstalled it), email <a href="mailto:games@squalr.us">games@squalr.us</a> with the subject "Delete my Chogots data" and the short ID shown when you turn Online off ("your id"). We need that ID to find your data: nothing else we store can be tied to you. Without it, your data is still deleted automatically 180 days after the game last connected. We'll delete your data and confirm by email.</li>
       </ul>
       <p>Either way, your anonymous share of community totals stays, since it can't be traced back to you.</p>
 

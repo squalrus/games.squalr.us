@@ -2,6 +2,12 @@
 
 User-visible changes, newest first. Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format and [semver](https://semver.org/) versioning.
 
+## [0.5.1] — 2026-12-03
+
+### Changed
+
+- **Privacy policy: inactive players and email deletion.** When Chogots hasn't connected for 180 days, everything stored under the player's anonymous ID is deleted, including the ID itself; the anonymous share of community totals is kept. A declined friend request is now deleted after 14 days, like an unanswered one. Deleting by email asks for the short ID shown in Settings, and says that without it the data is still deleted 180 days after the game last connected. The reinstalling note now points to the 180-day rule. (`src/pages/Privacy.jsx`)
+
 ## [0.5.0] — 2026-12-03
 
 ### Added
