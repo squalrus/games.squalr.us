@@ -2,6 +2,21 @@
 
 User-visible changes, newest first. Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format and [semver](https://semver.org/) versioning.
 
+## [0.4.0] — 2026-12-03
+
+### Added
+
+- **Leaderboard players' names in the live yard.** A chogot whose player has turned on Settings → Leaderboard wears a pixel speech bubble with its name, always shown above it (cut to 12 characters; the details show the full name). Named chogots are put on screen first when the yard samples. Their details lead with the name, then species, stage, level and day. Names are drawn only as text. Screen readers hear up to ten of them after the species counts. Needs the chogots repo's `20261213000000_showcase_names.sql`, which adds `name` to `get_showcase_chogots` (null unless the player is on the leaderboard and not hidden); until it's applied the yard looks as before. `?mock` names about a quarter of the yard, awkward names included. (`src/lib/yard.js`, `src/components/Yard.jsx`, `src/lib/api.js`, `src/lib/mock.js`, `src/style.css`, `README.md`)
+
+### Changed
+
+- **Privacy policy:** the leaderboard opt-in now also shows the chogot's name over it in the live yard. (`src/pages/Privacy.jsx`)
+
+### Fixed
+
+- **Tapping a chogot in the yard keeps its details open.** On touch screens they used to vanish as soon as your finger lifted. A tap now toggles them: tap the same chogot or the grass to close, or another chogot to switch. Mouse hover works as before.
+- **Mobile menu.** On phones (640px and narrower) the header nav was hidden with no way to reach it. A menu button now sits next to "Get it" and opens the nav (Out now, Totals, Leaderboard, The game) as a full-width sheet under the header. It closes on picking a link, navigating, tapping the button again, or Escape. (`src/components/Layout.jsx`, `src/style.css`)
+
 ## [0.3.1] — 2026-12-02
 
 ### Changed

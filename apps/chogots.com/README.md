@@ -32,7 +32,7 @@ Any other path shows the home page. `staticwebapp.config.json` serves `index.htm
 
 The yard and totals come from the game's Supabase backend. The site can't read any table: it only calls three read-only Postgres functions with the public publishable key (`.env`, committed on purpose):
 
-- `get_showcase_chogots(p_limit)`: a random sample (up to 200) of active chogots: `species`, `life_stage`, `level`, `age_days`. Never names or IDs.
+- `get_showcase_chogots(p_limit)`: a random sample (up to 200) of active chogots: `species`, `life_stage`, `level`, `age_days`, and `name`: the chogot's name if its player is on the leaderboard, else null (player-written: drawn only as canvas or React text). Never IDs. Needs the chogots repo's `20261213000000_showcase_names.sql`; without it the yard just has no names.
 - `get_site_stats()`: community totals as one JSON object.
 - `get_leaderboard(p_limit)`: players who turned on Settings → Leaderboard in the app, already ranked (`rank` by level, then care score; ties share a rank). Each row: the chogot's `name` (player-written: rendered only as text), `species`, `life_stage` (3 = passed), `level`, `age_days`, `life_score`, and the player's all-chogot `coins_collected`, `minigames_played`, `challenges_completed`. The page asks for 100.
 
@@ -61,8 +61,8 @@ Add a query flag to any URL, locally or on a deploy:
 | `src/pages/Leaderboard.jsx` | Leaderboard page: join line, table (cards on phones), loading, empty and error states |
 | `src/pages/Privacy.jsx` | Chogots privacy policy |
 | `src/components/Layout.jsx` | Header, footer, scroll-to-section |
-| `src/components/Yard.jsx` | Live yard: caption, canvas, hover/tap label |
-| `src/lib/yard.js` | Canvas engine: sampling, wandering, animation, hit testing |
+| `src/components/Yard.jsx` | Live yard: caption, canvas, details on hover (mouse) or tap toggle (touch) |
+| `src/lib/yard.js` | Canvas engine: sampling (named first), wandering, animation, name bubbles, hit testing |
 | `src/components/Stats.jsx` | Community totals tiles |
 | `src/lib/api.js`, `src/lib/useLiveData.js`, `src/lib/useLeaderboard.js` | Supabase calls, validation, refresh |
 | `src/lib/mock.js` | `?mock` fixtures |

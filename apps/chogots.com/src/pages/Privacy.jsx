@@ -12,7 +12,7 @@ export default function Privacy() {
     <article className="doc">
       <div className="crumb"><Link to="/">Chogots</Link> ▸ Legal</div>
       <h1>Privacy Policy</h1>
-      <p className="doc-meta">Last updated: December 2, 2026</p>
+      <p className="doc-meta">Last updated: December 3, 2026</p>
 
       <p>SQUALRUS GAMES LLC ("we", "us") makes Chogots (the "Game") and runs chogots.com (this "Website"). This policy explains what the Game and this Website collect, why, how long we keep it, and how to turn it off or have it deleted. For our other games, see the <a href="https://games.squalr.us/privacy">Squalrus Games privacy policy</a>.</p>
 
@@ -21,8 +21,8 @@ export default function Privacy() {
         <li><strong>No account, no ads, no in-app purchases.</strong> Chogots doesn't ask for your name, email, contacts, location or advertising ID.</li>
         <li><strong>Online is on by default, and you can turn it off.</strong> While Settings → Online is on, Chogots uploads your save, gameplay events, error reports and basic device info under a random anonymous ID, and friend features work. Turning Online off stops all of that and deletes your online data from our server.</li>
         <li><strong>Friends are optional.</strong> Friends you accept can see your chogot, visit its room, and send you pre-written messages and gifts.</li>
-        <li><strong>The leaderboard is opt-in.</strong> Only if you turn on Settings → Leaderboard are your chogot's name and stats shown publicly on this Website.</li>
-        <li><strong>This Website</strong> shows active chogots and community totals anonymously, and uses Google Analytics.</li>
+        <li><strong>The leaderboard is opt-in.</strong> Only if you turn on Settings → Leaderboard are your chogot's name and stats shown publicly on this Website, on the leaderboard and over your chogot in the live yard.</li>
+        <li><strong>This Website</strong> shows active chogots and community totals anonymously (apart from leaderboard players' names), and uses Google Analytics.</li>
       </ul>
 
       <h2>No account, no personal information</h2>
@@ -72,14 +72,15 @@ export default function Privacy() {
       <p>The leaderboard on this Website is <strong>off by default</strong>. You can turn it on in <strong>Settings → Leaderboard</strong>, which needs Online on. The game asks you to confirm first.</p>
       <ul>
         <li><strong>What's shown, publicly, to anyone:</strong> your chogot's name, species, growth stage, level, age and care score, and your coins collected, minigames played and challenges completed (across all the chogots you've raised).</li>
+        <li><strong>Your name in the yard:</strong> while you're on the leaderboard, your chogot's name also shows as a bubble over it when it appears among the active chogots on the home page.</li>
         <li><strong>What's never shown:</strong> your anonymous ID, your friend code, or anything about your device.</li>
-        <li><strong>Turning it off,</strong> or turning Online off, removes you from the leaderboard the next time the page loads.</li>
+        <li><strong>Turning it off,</strong> or turning Online off, removes you from the leaderboard, and your name from the yard, the next time the page loads.</li>
         <li><strong>Moderation:</strong> we may hide an entry, for example one with an inappropriate name.</li>
       </ul>
 
       <h2>What this Website shows</h2>
       <ul>
-        <li><strong>Active chogots, anonymously:</strong> chogots that are being actively played, each with only its species, growth stage, level and age in days. No names, IDs or anything else that identifies a player.</li>
+        <li><strong>Active chogots, anonymously:</strong> chogots that are being actively played, each with only its species, growth stage, level and age in days. No IDs or anything else that identifies a player, and no names, except the chogot's name for players who've turned on the leaderboard.</li>
         <li><strong>Community totals,</strong> such as chogots hatched and foods eaten, added up across all players.</li>
         <li><strong>The leaderboard:</strong> only players who've turned it on, as described above.</li>
       </ul>

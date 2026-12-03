@@ -22,7 +22,11 @@ function summary(list) {
     const name = speciesInfo(c.species).name;
     counts.set(name, (counts.get(name) || 0) + 1);
   });
-  return SPECIES.filter((s) => counts.has(s.name)).map((s) => `${counts.get(s.name)} ${s.name}`).join(', ');
+  const species = SPECIES.filter((s) => counts.has(s.name)).map((s) => `${counts.get(s.name)} ${s.name}`).join(', ');
+  const names = list.filter((c) => c.name).map((c) => c.name);
+  if (!names.length) return species;
+  const more = names.length > 10 ? `, and ${names.length - 10} more` : '';
+  return `${species}. Named: ${names.slice(0, 10).join(', ')}${more}`;
 }
 
 export default function Yard({ chogots, stats }) {
@@ -56,18 +60,30 @@ export default function Yard({ chogots, stats }) {
   const empty = status !== 'ready' || !list?.length;
   const who = useMemo(() => (list?.length ? summary(list) : ''), [list]);
 
+  function show(hit, rect) {
+    hoverRef.current = hit;
+    const at = engineRef.current?.setHover(hit);
+    const half = hit?.data.name ? 120 : 70; // keep the tip inside the yard
+    setTip(hit ? { x: Math.max(half, Math.min(rect.width - half, at.x)), y: at.y, data: hit.data } : null);
+  }
+
+  // Mouse: details follow the hover. Touch and pen: a tap toggles them (tap the
+  // same chogot or the grass to close); dragging is left to scrolling.
   function point(ev) {
     const engine = engineRef.current;
     if (!engine) return;
+    const mouse = ev.pointerType === 'mouse';
+    if (!mouse && ev.type !== 'pointerdown') return;
     const rect = yardRef.current.getBoundingClientRect();
-    const hit = engine.hitTest(ev.clientX - rect.left, ev.clientY - rect.top);
+    let hit = engine.hitTest(ev.clientX - rect.left, ev.clientY - rect.top);
+    if (!mouse && hit && hit === hoverRef.current) hit = null;
     if (hit === hoverRef.current) return;
-    hoverRef.current = hit;
-    const at = engine.setHover(hit);
-    setTip(hit ? { x: Math.max(70, Math.min(rect.width - 70, at.x)), y: at.y, data: hit.data } : null);
+    show(hit, rect);
   }
 
-  function leave() {
+  // Touch fires pointerleave as each tap ends, so only the mouse leaving closes the details.
+  function leave(ev) {
+    if (ev.pointerType !== 'mouse') return;
     hoverRef.current = null;
     engineRef.current?.setHover(null);
     setTip(null);
@@ -93,8 +109,9 @@ export default function Yard({ chogots, stats }) {
         )}
         {tip && (
           <div className="yard-tip" style={{ left: tip.x, top: tip.y }} role="status">
-            <b>{speciesInfo(tip.data.species).name}</b>
+            <b>{tip.data.name ? <bdi>{tip.data.name}</bdi> : speciesInfo(tip.data.species).name}</b>
             <span>
+              {tip.data.name && <>{speciesInfo(tip.data.species).name} · </>}
               {stageName(tip.data.lifeStage)}
               {tip.data.level != null && <> · LV {tip.data.level}</>}
               {tip.data.ageDays != null && <> · Day {tip.data.ageDays}</>}
