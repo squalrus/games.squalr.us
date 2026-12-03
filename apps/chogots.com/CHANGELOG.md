@@ -2,6 +2,12 @@
 
 User-visible changes, newest first. Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format and [semver](https://semver.org/) versioning.
 
+## [0.3.1] — 2026-12-02
+
+### Changed
+
+- **The site's folder is now `apps/chogots.com/`** (was `apps/chogots/`), named after its domain. Nothing visible changes. The deploy workflow builds and watches the new path; the README points at it too. File paths in earlier entries are relative to this folder. (`.github/workflows/azure-static-web-apps-ashy-cliff-0112c861e.yml`, `README.md`)
+
 ## [0.3.0] — 2026-12-02
 
 ### Added

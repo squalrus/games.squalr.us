@@ -1,6 +1,6 @@
 # Squalrus Games — games.squalr.us
 
-The studio site for games.squalr.us, in `apps/squalrus/` of this repo. Paths below are relative to this folder. It's the marketing site for Squalrus Games' titles, built as a small React + React Router single-page app (Vite). A single homepage with a section per game — currently Chogots and Infinity Space — plus shared Privacy/Support pages covering every title.
+The studio site for games.squalr.us, in `apps/games.squalr.us/` of this repo. Paths below are relative to this folder. It's the marketing site for Squalrus Games' titles, built as a small React + React Router single-page app (Vite). A single homepage with a section per game — currently Chogots and Infinity Space — plus shared Privacy/Support pages covering every title.
 
 The animated starfield background is generated entirely on `<canvas>` at load time (`src/lib/starfield.js`) — no image assets to ship. Drag to pan; it idles with a slow auto-drift otherwise. It only mounts on the landing page, which scrolls independently over the fixed background (`.home-page` in `src/style.css`) so more game sections can be added without needing their own routes.
 
@@ -24,7 +24,7 @@ Add a `<section className="game-section" id="...">` block to `src/pages/Home.jsx
 ## Develop locally
 
 ```shell
-cd apps/squalrus
+cd apps/games.squalr.us
 npm install
 npm run dev
 ```
@@ -32,11 +32,11 @@ npm run dev
 ## Build
 
 ```shell
-cd apps/squalrus
+cd apps/games.squalr.us
 npm run build
 ```
 
-Outputs static files to `dist/`. The Azure Static Web Apps deploy workflow (`.github/workflows/azure-static-web-apps-jolly-cliff-050e71a1e.yml` at the repo root) builds this folder (`app_location: apps/squalrus`) and uploads `dist/`. It only runs when something under `apps/squalrus/` or the workflow itself changes.
+Outputs static files to `dist/`. The Azure Static Web Apps deploy workflow (`.github/workflows/azure-static-web-apps-jolly-cliff-050e71a1e.yml` at the repo root) builds this folder (`app_location: apps/games.squalr.us`) and uploads `dist/`. It only runs when something under `apps/games.squalr.us/` or the workflow itself changes.
 
 ## Files
 

@@ -1,11 +1,11 @@
 # chogots.com
 
-The Chogots site, in `apps/chogots/` of this repo: a landing page with live chogots, community totals and a game overview, an opt-in leaderboard, and a Chogots privacy policy. Vite + React 18 + React Router. Paths below are relative to this folder.
+The Chogots site, in `apps/chogots.com/` of this repo: a landing page with live chogots, community totals and a game overview, an opt-in leaderboard, and a Chogots privacy policy. Vite + React 18 + React Router. Paths below are relative to this folder.
 
 ## Develop locally
 
 ```shell
-cd apps/chogots
+cd apps/chogots.com
 npm install
 npm run dev
 ```
@@ -16,7 +16,7 @@ npm run dev
 npm run build
 ```
 
-Outputs static files to `dist/`, which the chogots.com Azure Static Web App deploys (`app_location: apps/chogots`, `output_location: dist`).
+Outputs static files to `dist/`, which the chogots.com Azure Static Web App deploys (`app_location: apps/chogots.com`, `output_location: dist`).
 
 ## Routes
 
