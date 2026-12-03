@@ -2,6 +2,12 @@
 
 User-visible changes, newest first. Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format and [semver](https://semver.org/) versioning.
 
+## [0.5.1] — 2026-12-02
+
+### Changed
+
+- **Privacy policy: Chogots now points to its own policy.** The Chogots section is a short summary of what changed for its online release (an Online switch that turns uploads off and deletes the data, optional friends, an opt-in public leaderboard, 13+), with the full details at chogots.com/privacy, so the two can't drift apart. Infinity Space is unchanged: it still collects nothing. (`src/pages/Privacy.jsx`)
+
 ## [0.5.0] — 2026-12-02
 
 ### Added
