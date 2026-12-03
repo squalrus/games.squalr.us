@@ -17,6 +17,13 @@ export function mockParam() {
 
 function rnd(n) { return Math.floor(Math.random() * n); }
 
+// Names that test the page: blank, markup (must show as text), very long,
+// accents, emoji, and a right-to-left override (must not flip the row).
+const NAMES = [
+  'PIP', 'MOCHI', 'BEANS', 'SPROUT', 'GUS', 'NOODLE', 'TOAST', 'BISCUIT', 'MOSS', 'PICKLE', 'ZOË', 'KIWI',
+  '', '<b>BOLD</b>', 'MR WIGGLESWORTH THE THIRD OF HOPLINGTON', 'DOT 🐸', '‮SPIL', 'O’MALLEY', 'X', 'LUMPY',
+];
+
 export function mockLive({ mode, count }) {
   if (mode === 'loading') return new Promise(() => {});
   if (mode === 'error') return new Promise((_, reject) => setTimeout(() => reject(new Error('mock error')), 600));
@@ -30,6 +37,8 @@ export function mockLive({ mode, count }) {
       lifeStage: hatchling ? 2 : 0,
       level: hatchling ? 1 + rnd(4) : 4 + rnd(20),
       ageDays,
+      // About a quarter are on the leaderboard, so they're named in the yard.
+      name: Math.random() < 0.25 ? NAMES[rnd(NAMES.length)] || null : null,
     };
   });
   const k = count;
@@ -48,13 +57,6 @@ export function mockLive({ mode, count }) {
   };
   return new Promise((resolve) => setTimeout(() => resolve({ chogots, stats }), 400));
 }
-
-// Names that test the page: blank, markup (must show as text), very long,
-// accents, emoji, and a right-to-left override (must not flip the row).
-const NAMES = [
-  'PIP', 'MOCHI', 'BEANS', 'SPROUT', 'GUS', 'NOODLE', 'TOAST', 'BISCUIT', 'MOSS', 'PICKLE', 'ZOË', 'KIWI',
-  '', '<b>BOLD</b>', 'MR WIGGLESWORTH THE THIRD OF HOPLINGTON', 'DOT 🐸', '‮SPIL', 'O’MALLEY', 'X', 'LUMPY',
-];
 
 export function mockLeaderboard({ mode, count }) {
   if (mode === 'loading') return new Promise(() => {});

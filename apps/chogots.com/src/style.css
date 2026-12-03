@@ -115,9 +115,61 @@ img { image-rendering: pixelated; }
 
 .site-nav a:hover { color: var(--rust); }
 
+.menu-toggle { display: none; }
+
+/* Phones: brand, "Get it" and a menu toggle in the bar; the nav drops down as a full-width sheet. */
 @media (max-width: 640px) {
-  .site-nav { display: none; }
+  .site-header-inner {
+    gap: 12px;
+    padding-right: max(10px, env(safe-area-inset-right, 0px));
+  }
+
   .site-header-inner .px-btn { margin-left: auto; }
+
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 2px solid var(--line);
+    background: transparent;
+    color: var(--bark);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .menu-toggle:hover,
+  .menu-open .menu-toggle {
+    color: var(--rust);
+    background: var(--paper);
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 6px 0 10px;
+    background: var(--cream);
+    border-bottom: 2px solid var(--line);
+  }
+
+  .menu-open .site-nav { display: flex; }
+
+  .site-nav a {
+    padding: 16px var(--gutter-r) 16px var(--gutter);
+    font-size: 14px;
+  }
+
+  .site-nav a + a { border-top: 1px solid var(--line); }
 }
 
 /* ── Pixel buttons (bevelled, stepped, no soft shadows) ── */
@@ -374,6 +426,9 @@ a.px-btn--light.px-btn--outline:hover > span { background: #1c1c33; }
 }
 
 .yard-tip b {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font: 700 13px/1 var(--f-pixel);
   letter-spacing: 0.06em;
   text-transform: uppercase;

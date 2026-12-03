@@ -18,6 +18,16 @@ export const HORIZON = 0.4;
 function rnd(a, b) { return a + Math.random() * (b - a); }
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
+// Name bubbles: longest label drawn (the details tip shows the whole name).
+const LABEL_CHARS = 12;
+const BORDER = 2;
+
+function label(name) {
+  if (!name) return null;
+  const chars = Array.from(name);
+  return chars.length > LABEL_CHARS ? `${chars.slice(0, LABEL_CHARS - 1).join('')}…` : name;
+}
+
 function shuffle(list) {
   const a = list.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -53,6 +63,35 @@ export function startYard(canvas, { night = false, onSample } = {}) {
 
   const groundTop = () => h * HORIZON + 6 * scale;
 
+  // Bubble metrics at the current scale: font size, padding, and total height (the box plus its 2-border tail).
+  function bubbleMetrics() {
+    const px = scale === 3 ? 10 : 8;
+    const padX = scale * 2, padY = scale + 1;
+    return { px, padX, padY, height: px + 2 * padY + 2 * BORDER };
+  }
+
+  // A pixel speech bubble with the chogot's name, over its head.
+  function drawBubble(e, m) {
+    const footX = Math.round(e.x + e.size / 2);
+    const top = Math.round(e.y) - e.size - e.hop - scale;
+    const tw = Math.ceil(ctx.measureText(e.label).width);
+    const bw = tw + 2 * m.padX, bh = m.px + 2 * m.padY, b = BORDER;
+    const bx = clamp(footX - Math.round(bw / 2), 1, Math.max(1, w - bw - 1));
+    const by = Math.max(1, top - 2 * b - bh);
+    const tx = clamp(footX, bx + 3 * b, bx + bw - 3 * b);
+
+    ctx.fillStyle = '#3a2a1e'; // --bark: outline with notched corners, and the tail
+    ctx.fillRect(bx + b, by, bw - 2 * b, bh);
+    ctx.fillRect(bx, by + b, bw, bh - 2 * b);
+    ctx.fillRect(tx - 2 * b, by + bh, 4 * b, b);
+    ctx.fillRect(tx - b, by + bh + b, 2 * b, b);
+    ctx.fillStyle = '#fbf4e8'; // --paper
+    ctx.fillRect(bx + b, by + b, bw - 2 * b, bh - 2 * b);
+    ctx.fillRect(tx - b, by + bh - b, 2 * b, 2 * b);
+    ctx.fillStyle = '#3a2a1e';
+    ctx.fillText(e.label, bx + m.padX, by + bh / 2 + 1);
+  }
+
   function capacity() {
     const area = w * (h - groundTop());
     return clamp(Math.round(area / 4200), 4, 90);
@@ -63,6 +102,7 @@ export function startYard(canvas, { night = false, onSample } = {}) {
     const size = sheet.frame * scale;
     const e = {
       data,
+      label: label(data.name),
       sheet,
       img: image(sheet.name, sheet.src),
       size,
@@ -140,6 +180,17 @@ export function startYard(canvas, { night = false, onSample } = {}) {
       const f = e.sheet.frame;
       ctx.drawImage(e.img, cell[0] * f, cell[1] * f, f, f, Math.round(e.x), footY - e.size - e.hop, e.size, e.size);
     }
+
+    // Names go on top of every sprite, back to front. The hovered one shows the tip instead.
+    const named = order.filter((e) => e.label && e !== hovered);
+    if (named.length) {
+      const m = bubbleMetrics();
+      ctx.font = `${m.px}px Silkscreen, ui-monospace, monospace`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.direction = 'ltr';
+      for (const e of named) drawBubble(e, m);
+    }
   }
 
   function step(t) {
@@ -188,24 +239,29 @@ export function startYard(canvas, { night = false, onSample } = {}) {
     if (visible) play(); else pause();
   });
   const ro = new ResizeObserver(resize);
+  // Name bubbles use the pixel font; redraw once it's in (matters when paused or reduced-motion).
+  document.fonts?.load('10px Silkscreen').then(() => { if (!raf && !stopped) draw(); }).catch(() => {});
   resize();
   io.observe(canvas);
   ro.observe(canvas.parentElement);
   play();
 
   return {
+    // Named chogots (leaderboard players) go first, so they're on screen even when the yard samples.
     setChogots(list) {
-      pool = shuffle(list || []);
+      const mixed = shuffle(list || []);
+      pool = [...mixed.filter((c) => c.name), ...mixed.filter((c) => !c.name)];
       entities = [];
       hovered = null;
       fill();
       draw();
     },
-    // The front-most chogot under (x, y) in CSS pixels, or null.
+    // The front-most chogot under (x, y) in CSS pixels, or null. A name bubble counts as part of its chogot.
     hitTest(x, y) {
       const order = entities.slice().sort((a, b) => b.y - a.y);
+      const bubble = bubbleMetrics().height + scale;
       for (const e of order) {
-        const top = e.y - e.size - 2 * scale;
+        const top = e.y - e.size - 2 * scale - (e.label ? bubble : 0);
         if (x >= e.x - 2 && x <= e.x + e.size + 2 && y >= top && y <= e.y + scale) return e;
       }
       return null;

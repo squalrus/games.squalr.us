@@ -33,11 +33,25 @@ async function rpc(name, body, signal) {
 
 const int = (v) => (Number.isFinite(Number(v)) && v !== null && v !== '' ? Math.trunc(Number(v)) : null);
 
-// Keep only well-formed rows, so odd data can't break the page.
+// Longest name drawn. The game limits names, but this doesn't rely on it.
+const NAME_MAX = 40;
+
+// Player-written names stay plain strings: they're only ever rendered as
+// React text or canvas text, never as HTML.
+const cleanName = (v) => Array.from(typeof v === 'string' ? v.trim() : '').slice(0, NAME_MAX).join('');
+
+// Keep only well-formed rows, so odd data can't break the page. `name` is
+// set only for chogots whose players are on the leaderboard; else null.
 function cleanChogots(rows) {
   if (!Array.isArray(rows)) throw new Error('showcase: not an array');
   return rows
-    .map((r) => ({ species: int(r?.species), lifeStage: int(r?.life_stage), level: int(r?.level), ageDays: int(r?.age_days) }))
+    .map((r) => ({
+      species: int(r?.species),
+      lifeStage: int(r?.life_stage),
+      level: int(r?.level),
+      ageDays: int(r?.age_days),
+      name: cleanName(r?.name) || null,
+    }))
     .filter((r) => r.species !== null && r.lifeStage !== null);
 }
 
@@ -56,13 +70,9 @@ function cleanStats(obj) {
 // How many leaderboard rows to ask for (the function allows up to 500).
 export const LEADERBOARD_LIMIT = 100;
 
-// Longest name drawn. The game limits names, but this doesn't rely on it.
-const NAME_MAX = 40;
-
 const count = (v) => Math.max(0, int(v) ?? 0);
 
-// Leaderboard rows, in the server's order. Names stay plain strings: they're
-// only ever rendered as React text, never as HTML.
+// Leaderboard rows, in the server's order.
 function cleanLeaderboard(rows) {
   if (!Array.isArray(rows)) throw new Error('leaderboard: not an array');
   return rows
@@ -71,7 +81,7 @@ function cleanLeaderboard(rows) {
       const score = Number(r.life_score);
       return {
         rank: int(r.rank) ?? i + 1,
-        name: Array.from(typeof r.name === 'string' ? r.name.trim() : '').slice(0, NAME_MAX).join(''),
+        name: cleanName(r.name),
         species: int(r.species) ?? 0,
         lifeStage: int(r.life_stage),
         level: int(r.level),
