@@ -44,7 +44,7 @@ No open limitations.
 ### Check the live sections against real data
 **Type:** improvement
 **Why** — Until the two Supabase functions (`get_showcase_chogots`, `get_site_stats`) are applied, the site has only been seen with `?mock` data and its fallbacks. The real responses may differ in shape or size from the mock.
-**Notes:** After applying the SQL, load chogots.com without `?mock` and check: the yard draws real chogots with the right species and stage, the caption count matches `active_chogots`, the totals tiles show sensible numbers, and no totals number overflows its tile (the fix sizes the number to the tile width; check a narrow window too). Expect empty data at first, since Editor saves are filtered out: the yard should say "Nobody's out right now" and Totals "Counting starts now".
+**Notes:** After applying the SQL, load chogots.com without `?mock` and check: the yard draws real chogots with the right species and stage, the caption count matches `active_chogots`, the totals tiles show sensible numbers, and no totals number overflows its tile (the fix sizes the number to the tile width; check a narrow window too). Expect empty data at first, since Editor saves are filtered out: the yard should say "Nobody's out right now" and Totals "Counting starts now". Also load `/leaderboard` once someone has opted in from the app: check names, sprites (including a passed chogot), shared ranks and the phone layout. Until then it should say "Nobody's on it yet" (`get_leaderboard` returned `[]` on 2026-12-02).
 
 ### Google Analytics measurement ID
 **Type:** feature
