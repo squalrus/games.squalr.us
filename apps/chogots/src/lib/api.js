@@ -1,8 +1,8 @@
 // Live data from the Chogots backend (Supabase). The site can't read any table:
-// it only calls two read-only Postgres functions with the public publishable key.
+// it only calls three read-only Postgres functions with the public publishable key.
 // Send the key as `apikey` only; it isn't a JWT, so it never goes in Authorization.
 
-import { mockParam, mockLive } from './mock.js';
+import { mockParam, mockLive, mockLeaderboard } from './mock.js';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -51,6 +51,43 @@ function cleanStats(obj) {
   const out = { updatedAt: obj.updated_at || null };
   STAT_KEYS.forEach((k) => { out[k] = int(obj[k]); });
   return out;
+}
+
+// How many leaderboard rows to ask for (the function allows up to 500).
+export const LEADERBOARD_LIMIT = 100;
+
+// Longest name drawn. The game limits names, but this doesn't rely on it.
+const NAME_MAX = 40;
+
+const count = (v) => Math.max(0, int(v) ?? 0);
+
+// Leaderboard rows, in the server's order. Names stay plain strings: they're
+// only ever rendered as React text, never as HTML.
+function cleanLeaderboard(rows) {
+  if (!Array.isArray(rows)) throw new Error('leaderboard: not an array');
+  return rows
+    .filter((r) => r && typeof r === 'object')
+    .map((r, i) => {
+      const score = Number(r.life_score);
+      return {
+        rank: int(r.rank) ?? i + 1,
+        name: Array.from(typeof r.name === 'string' ? r.name.trim() : '').slice(0, NAME_MAX).join(''),
+        species: int(r.species) ?? 0,
+        lifeStage: int(r.life_stage),
+        level: int(r.level),
+        ageDays: int(r.age_days),
+        care: Number.isFinite(score) ? Math.round(score) : null,
+        coins: count(r.coins_collected),
+        minigames: count(r.minigames_played),
+        challenges: count(r.challenges_completed),
+      };
+    });
+}
+
+export async function fetchLeaderboard(signal) {
+  const mock = mockParam();
+  const rows = mock ? await mockLeaderboard(mock) : await rpc('get_leaderboard', { p_limit: LEADERBOARD_LIMIT }, signal);
+  return cleanLeaderboard(rows);
 }
 
 // Fetches both parts independently: one failing still returns the other (as null on failure).

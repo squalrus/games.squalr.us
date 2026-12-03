@@ -73,6 +73,7 @@ export default function Home() {
         <p className="fine-print section-foot">
           Every chogot played in the last two weeks, live from the game. Point at one to see who it is: species,
           stage, level and age. Never names. <Link to="/privacy">Privacy</Link>
+          <Link to="/leaderboard" className="live-link">Who’s highest? See the leaderboard ›</Link>
         </p>
       </section>
 
@@ -84,6 +85,9 @@ export default function Home() {
               <p className="section-sub">Everything every chogot has been up to, added up.</p>
             </div>
             <Stats stats={stats} />
+            <p className="fine-print">
+              <Link to="/leaderboard" className="live-link">The top chogots, by name: see the leaderboard ›</Link>
+            </p>
           </section>
         </ErrorBoundary>
       )}

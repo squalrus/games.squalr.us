@@ -2,7 +2,15 @@
 
 User-visible changes, newest first. Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format and [semver](https://semver.org/) versioning.
 
-## [0.2.1] — 2026-12-02
+## [0.3.0] — 2026-12-02
+
+### Added
+
+- **Leaderboard** at `/leaderboard`, for players who turn on Settings → Leaderboard in Chogots 0.61.0 (it needs Online on). Chogots are ranked by level, then care score, with ties sharing a place and the top three marked gold, silver and bronze. Each row shows the chogot's name, species sprite (idling, like the species row on the home page), stage, level, age and care score, and its player's coins, minigames and challenges across every chogot they've raised. A chogot that has passed shows its grown-up sprite, greyed, still, and tagged "passed". On phones each row becomes a card. Names are shown only as text, isolated so right-to-left characters can't reorder the row, and blank names show as "unnamed". A line at the top explains how to join and leave. Friendly states for loading, nobody on it yet ("Be the first: turn on Leaderboard in the app's Settings") and a failed request; a failure never breaks the page. It loads once and refreshes at most every five minutes while the tab is visible, like the live sections. (`src/pages/Leaderboard.jsx`, `src/lib/useLeaderboard.js`, `src/lib/api.js`, `src/lib/species.js`, `src/style.css`)
+- **`?mock` works on the leaderboard too**, with awkward names (blank, markup, very long, emoji, right-to-left), hatchlings, passed chogots and shared ranks. `?mock=0`, `?mock=error` and `?mock=loading` show the other states. (`src/lib/mock.js`)
+- **Links to it** in the header nav and under the live yard and the totals. It's in `sitemap.xml`. (`src/components/Layout.jsx`, `src/pages/Home.jsx`, `public/sitemap.xml`)
+
+ — 2026-12-02
 
 ### Changed
 

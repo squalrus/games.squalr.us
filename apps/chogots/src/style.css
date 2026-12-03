@@ -612,6 +612,231 @@ a.px-btn--light.px-btn--outline:hover > span { background: #1c1c33; }
 .doc li + li { margin-top: 6px; }
 .doc li::marker { color: var(--rust); }
 
+/* ── Leaderboard ── */
+
+.board-page h1 {
+  margin: 0;
+  font: 700 clamp(32px, 6vw, 56px)/1.1 var(--f-pixel);
+  text-transform: uppercase;
+}
+
+.board-join {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 720px;
+  margin: 0 auto 32px;
+  padding: 14px 18px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  box-shadow: 4px 4px 0 var(--line);
+  font-size: 15px;
+}
+
+.board-join p { margin: 0; color: var(--bark-soft); }
+.board-join strong { color: var(--bark); }
+.board-join-icon { flex: none; }
+
+.board-wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.board {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--paper);
+  border: 4px solid var(--bark);
+  box-shadow: 6px 6px 0 rgba(58, 42, 30, 0.2);
+  font-variant-numeric: tabular-nums;
+}
+
+.board th, .board td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.board thead th {
+  font: 400 11px/1.2 var(--f-pixel);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bark-soft);
+  background: var(--sand);
+  white-space: nowrap;
+}
+
+.board thead tr:last-child th { border-bottom: 2px solid var(--bark); }
+.board-groups th { padding-bottom: 0; color: var(--bark); text-align: center; }
+.board-groups td { background: var(--sand); }
+.board thead .board-groups th.board-stat--player { color: var(--rust); }
+
+.board tbody tr + tr > * { border-top: 2px solid var(--line); }
+.board tbody tr:nth-child(even) { background: rgba(234, 219, 196, 0.35); }
+
+.board .board-stat { text-align: right; white-space: nowrap; }
+.board td.board-stat { font-size: 16px; }
+.board td.board-stat--player { color: var(--bark-soft); }
+/* Space between the chogot's columns and the player's. */
+.board-groups th.board-stat--player, .board thead tr:last-child th:nth-child(6),
+.board td[data-label="Coins"] { border-left: 2px dashed var(--line); }
+
+.board td.board-player-label { display: none; }
+
+.board-rank { width: 56px; text-align: center !important; }
+
+.board td.board-rank > span {
+  display: inline-block;
+  min-width: 36px;
+  padding: 7px 6px 5px;
+  font: 700 15px/1 var(--f-pixel);
+  text-align: center;
+}
+
+.board-rank--1 > span { background: var(--gold); box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.18); }
+.board-rank--2 > span { background: #ddd6cb; box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.15); }
+.board-rank--3 > span { background: #e0a56d; box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.18); }
+
+.board-chogot { font-weight: 400; }
+
+.board-chogot-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Hatchlings (12px cells) sit on the same floor as grown-ups (16px), both at 3x. */
+.board-sprite-box {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+}
+
+.board-sprite--passed {
+  animation: none;
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.board-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.board-name {
+  font: 700 15px/1.3 var(--f-pixel);
+  letter-spacing: 0.03em;
+  overflow-wrap: anywhere;
+  unicode-bidi: isolate;
+}
+
+.board-name--none { font-weight: 400; font-style: italic; color: var(--bark-soft); text-transform: lowercase; }
+
+.board-kind { font-size: 14px; color: var(--bark-soft); }
+
+.board-passed {
+  padding: 1px 6px;
+  background: var(--line);
+  color: var(--bark);
+  font: 400 10px/1.4 var(--f-pixel);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.board-row--passed .board-name { color: var(--bark-soft); }
+
+.board-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 36px 20px;
+  background: var(--paper);
+  border: 2px dashed var(--line);
+  text-align: center;
+}
+
+.board-egg {
+  position: static;
+  transform: none;
+  margin-bottom: 8px;
+}
+
+.board-state-title { margin: 0; font-weight: 700; font-size: 18px; }
+.board-state-sub { margin: 0; color: var(--bark-soft); }
+
+/* Phones: each row becomes a card, with labels on the numbers. */
+@media (max-width: 760px) {
+  .board, .board tbody, .board tr, .board td, .board th { display: block; }
+  .board { border-width: 3px; }
+  .board thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .board tbody tr {
+    display: grid;
+    grid-template-columns: 48px repeat(3, minmax(0, 1fr));
+    column-gap: 8px;
+    padding: 12px 12px 10px;
+  }
+
+  .board tbody tr + tr > * { border-top: 0; }
+  .board tbody tr + tr { border-top: 2px solid var(--line); }
+
+  .board th, .board td { padding: 0; }
+  .board td.board-rank { grid-column: 1; grid-row: 1; align-self: center; width: auto; }
+  .board .board-chogot { grid-column: 2 / -1; grid-row: 1; margin-bottom: 8px; }
+
+  .board td.board-stat {
+    text-align: left;
+    font-size: 15px;
+    border-left: 0 !important;
+  }
+
+  .board td.board-stat::before {
+    content: attr(data-label);
+    display: block;
+    font: 400 9px/1.4 var(--f-pixel);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--bark-soft);
+    overflow-wrap: anywhere;
+  }
+
+  .board td.board-player-label {
+    display: block;
+    grid-column: 2 / -1;
+    margin-top: 10px;
+    font: 400 9px/1.4 var(--f-pixel);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--rust);
+  }
+
+  .board td.board-stat:nth-child(3), .board td[data-label="Coins"] { grid-column: 2; }
+  .board td.board-stat--player { padding-top: 2px; }
+}
+
+.live-link {
+  display: block;
+  margin-top: 10px;
+  font: 400 12px/1.4 var(--f-pixel);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .species-sprite, .yard-egg, .yard-egg--wobble, .sprite--fishtank { animation: none; }

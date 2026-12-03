@@ -14,6 +14,11 @@ export const SPECIES = [
 // LifeStage ints: Stage2 = 0 (grown-up), Egg = 1, Stage1 = 2 (hatchling), Deceased = 3.
 export const STAGE_GROWN = 0;
 export const STAGE_HATCHLING = 2;
+export const STAGE_PASSED = 3;
+
+export function isPassed(lifeStage) {
+  return lifeStage === STAGE_PASSED;
+}
 
 export function speciesInfo(id) {
   return SPECIES.find((s) => s.id === id) || SPECIES[0];
