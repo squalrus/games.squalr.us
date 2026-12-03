@@ -2,8 +2,8 @@
 
 Two standalone sites, each with its own `package.json`, lockfile, `CHANGELOG.md` and Azure Static Web App workflow:
 
-- `apps/squalrus/`: games.squalr.us (studio site)
-- `apps/chogots/`: chogots.com (Chogots site)
+- `apps/games.squalr.us/`: games.squalr.us (studio site)
+- `apps/chogots.com/`: chogots.com (Chogots site)
 
 Run npm commands from the site's folder. Don't add shared packages or workspaces; copy files between sites instead (see `README.md`).
 
@@ -15,6 +15,6 @@ Branches and PRs are named after the site and version: `squalrus-v0.4.0`, `chogo
 
 ## Working with the backlog
 
-Each site has its own `BACKLOG.md` (`apps/squalrus/BACKLOG.md`, `apps/chogots/BACKLOG.md`) tracking proposed work. Items are candidates, not commitments.
+Each site has its own `BACKLOG.md` (`apps/games.squalr.us/BACKLOG.md`, `apps/chogots.com/BACKLOG.md`) tracking proposed work. Items are candidates, not commitments.
 
 When shipping a backlog item: branch off `main` as `<site>-vX.Y.Z`, move the entry to that site's CHANGELOG.md, bump `version` in that site's package.json, build, commit, push, then open a PR with `gh pr create`. Requires [GitHub CLI](https://cli.github.com) installed and authenticated (`gh auth login`).

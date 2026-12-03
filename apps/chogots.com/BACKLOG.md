@@ -49,4 +49,4 @@ No open limitations.
 ### Google Analytics measurement ID
 **Type:** feature
 **Why** — chogots.com gets its own GA4 property, separate from games.squalr.us. The privacy page already says the site uses Google Analytics.
-**Notes:** Create the GA4 property, then set `VITE_GA_ID=G-…` in `apps/chogots/.env`. `src/lib/analytics.js` only loads the tag in production builds when the ID is set.
+**Notes:** Create the GA4 property, then set `VITE_GA_ID=G-…` in `apps/chogots.com/.env`. `src/lib/analytics.js` only loads the tag in production builds when the ID is set.

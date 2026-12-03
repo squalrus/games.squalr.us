@@ -4,7 +4,7 @@
 
 This is the canonical reference for marketing/store copy: name, tagline, descriptions at various lengths, genre/tags, asset references, and legal links. When writing a store listing, press kit, or any external-facing text, pull from here rather than re-deriving it — and if you change the copy somewhere external (a store listing, the marketing site), update this file to match so it stays the single source of truth.
 
-The current canonical headline/subhead below are live today on the marketing site (`apps/squalrus/src/pages/Home.jsx`) — keep this file and that page in sync; if one changes, update the other.
+The current canonical headline/subhead below are live today on the marketing site (`apps/games.squalr.us/src/pages/Home.jsx`) — keep this file and that page in sync; if one changes, update the other.
 
 ## Names
 
@@ -71,7 +71,7 @@ Source art lives outside this file — link to it rather than duplicating binari
 | Icon/UI glyph set | [Infinity Space Icons on Behance](https://www.behance.net/gallery/12721009/Infinity-Space-Icons) (license verification in progress — see [Verify Infinity Icons HU Font License](https://github.com/squalrus/infinity-space/blob/main/BACKLOG.md#verify-infinity-icons-hu-font-license)) | In use, unresolved license |
 | Title logo / app icon | None yet — see [Logo and Icon Design](https://github.com/squalrus/infinity-space/blob/main/BACKLOG.md#logo-and-icon-design) | Not started |
 | Source art files | `Design/` (`.afdesign`) | — |
-| Marketing site source | `apps/squalrus/src/pages/Home.jsx` (hero copy), `SiteFooter.jsx` (footer/legal links) | Live |
+| Marketing site source | `apps/games.squalr.us/src/pages/Home.jsx` (hero copy), `SiteFooter.jsx` (footer/legal links) | Live |
 | Screenshots / key art for store listings | Not yet captured — none of the per-platform docs in this folder have real screenshots staged | Not started |
 
 ## Platform Availability (keep in sync with `Home.jsx`'s Infinity Space section stat row)
