@@ -67,7 +67,7 @@ function cleanStats(obj) {
   return out;
 }
 
-// How many leaderboard rows to ask for (the function allows up to 500).
+// How many leaderboard rows to ask for, per board (the function allows up to 500).
 export const LEADERBOARD_LIMIT = 100;
 
 const count = (v) => Math.max(0, int(v) ?? 0);
@@ -90,13 +90,25 @@ function cleanLeaderboard(rows) {
         coins: count(r.coins_collected),
         minigames: count(r.minigames_played),
         challenges: count(r.challenges_completed),
+        gemMatchBest: count(r.gem_match_best_round),
+        gemMatchWins: count(r.gem_match_wins),
+        gemMatchMatches: count(r.gem_match_matches),
+        gemBreakerBest: count(r.gem_breaker_best_wall),
+        gemBreakerWins: count(r.gem_breaker_wins),
+        gemBreakerBricks: count(r.gem_breaker_bricks),
       };
     });
 }
 
-export async function fetchLeaderboard(signal) {
+// The leaderboard's tabs: what get_leaderboard's p_board ranks by. The first is the default.
+export const BOARDS = ['level', 'challenges', 'gem_match', 'gem_breaker'];
+
+export async function fetchLeaderboard(board, signal) {
   const mock = mockParam();
-  const rows = mock ? await mockLeaderboard(mock) : await rpc('get_leaderboard', { p_limit: LEADERBOARD_LIMIT }, signal);
+  const rows = mock
+    ? await mockLeaderboard(mock, board)
+    // The default board sends no p_board, so it also works against the older one-argument function.
+    : await rpc('get_leaderboard', board === BOARDS[0] ? { p_limit: LEADERBOARD_LIMIT } : { p_limit: LEADERBOARD_LIMIT, p_board: board }, signal);
   return cleanLeaderboard(rows);
 }
 

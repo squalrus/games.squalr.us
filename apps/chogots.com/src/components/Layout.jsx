@@ -9,9 +9,12 @@ const NAV = [
 ];
 
 // React Router doesn't scroll on navigation: jump to the #section if there is one, else the top.
+// A navigation with state { keepScroll: true } (like a leaderboard tab) stays put.
 function useScrollOnNavigate() {
-  const { pathname, hash, key } = useLocation();
+  const { pathname, hash, key, state } = useLocation();
+  const keep = state?.keepScroll;
   useEffect(() => {
+    if (keep) return;
     if (hash) {
       const el = document.getElementById(decodeURIComponent(hash.slice(1)));
       if (el) {
