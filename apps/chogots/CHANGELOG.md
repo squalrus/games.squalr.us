@@ -2,6 +2,12 @@
 
 User-visible changes, newest first. Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format and [semver](https://semver.org/) versioning.
 
+## [0.2.1] — 2026-12-02
+
+### Changed
+
+- **Privacy policy updated for Chogots' online release (0.61.0).** It now covers the Settings → Online switch (on by default; turning it off stops all uploads and deletes the player's online data, keeping only their anonymous share of community totals), friends (codes and requests, what friends see, read-only room visits, pre-written messages, gifts, removing and blocking), the opt-in leaderboard on this site (the chogot's name and stats, shown publicly only after the player turns it on), retention for messages, gifts and friend requests, deletion in the app or by email with the short ID the app shows, and the game's 13+ rating. The URL stays `/privacy`. (`src/pages/Privacy.jsx`)
+
 ## [0.2.0] — 2026-12-02
 
 ### Added
