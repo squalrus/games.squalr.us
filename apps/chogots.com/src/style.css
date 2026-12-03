@@ -734,10 +734,49 @@ a.px-btn--light.px-btn--outline:hover > span { background: #1c1c33; }
 .board td.board-stat { font-size: 16px; }
 .board td.board-stat--player { color: var(--bark-soft); }
 /* Space between the chogot's columns and the player's. */
-.board-groups th.board-stat--player, .board thead tr:last-child th:nth-child(6),
-.board td[data-label="Coins"] { border-left: 2px dashed var(--line); }
+.board-groups th.board-stat--player, .board .board-stat--split { border-left: 2px dashed var(--line); }
 
-.board td.board-player-label { display: none; }
+/* The column the board ranks by. */
+.board thead th.board-stat--key { color: var(--rust); }
+.board td.board-stat--key { color: var(--bark); font-weight: 700; }
+
+/* Board tabs: pixel buttons, the picked one inked in. */
+.board-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 1040px;
+  margin: 0 auto 20px;
+}
+
+.board-tab {
+  padding: 11px 16px 9px;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  color: var(--bark-soft);
+  font: 400 12px/1 var(--f-pixel);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.board-tab:hover { color: var(--rust); border-color: var(--bark-soft); }
+
+.board-tab[aria-selected='true'] {
+  background: var(--bark);
+  border-color: var(--bark);
+  color: var(--cream);
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.35), inset 3px 3px 0 rgba(255, 255, 255, 0.14);
+}
+
+.board-tab:focus-visible { outline: 3px solid var(--rust); outline-offset: 2px; }
+
+@media (max-width: 480px) {
+  .board-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
 
 .board-rank { width: 56px; text-align: center !important; }
 
@@ -771,6 +810,8 @@ a.px-btn--light.px-btn--outline:hover > span { background: #1c1c33; }
   width: 48px;
   height: 48px;
 }
+
+.board-sprite { --cell: calc(var(--frame) * 3px); }
 
 .board-sprite--passed {
   animation: none;
@@ -828,60 +869,28 @@ a.px-btn--light.px-btn--outline:hover > span { background: #1c1c33; }
 .board-state-title { margin: 0; font-weight: 700; font-size: 18px; }
 .board-state-sub { margin: 0; color: var(--bark-soft); }
 
-/* Phones: each row becomes a card, with labels on the numbers. */
+/* Phones: still a table, just tighter. Rank, the chogot, and the board's two
+   numbers that matter most (PHONE in Leaderboard.jsx); the rest hide. */
 @media (max-width: 760px) {
-  .board, .board tbody, .board tr, .board td, .board th { display: block; }
-  .board { border-width: 3px; }
-  .board thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
+  .board { border-width: 3px; box-shadow: 4px 4px 0 rgba(58, 42, 30, 0.2); }
+  .board .board-col--wide, .board-groups { display: none; }
+  .board .board-stat--split { border-left: 0; }
 
-  .board tbody tr {
-    display: grid;
-    grid-template-columns: 48px repeat(3, minmax(0, 1fr));
-    column-gap: 8px;
-    padding: 12px 12px 10px;
-  }
+  .board th, .board td { padding: 8px 6px; }
+  .board th:first-child, .board td:first-child { padding-left: 8px; }
+  .board th:last-child, .board td:last-child { padding-right: 10px; }
 
-  .board tbody tr + tr > * { border-top: 0; }
-  .board tbody tr + tr { border-top: 2px solid var(--line); }
+  .board thead th { font-size: 9px; }
+  .board td.board-stat { font-size: 14px; }
 
-  .board th, .board td { padding: 0; }
-  .board td.board-rank { grid-column: 1; grid-row: 1; align-self: center; width: auto; }
-  .board .board-chogot { grid-column: 2 / -1; grid-row: 1; margin-bottom: 8px; }
+  .board-rank { width: 36px; }
+  .board td.board-rank > span { min-width: 26px; padding: 5px 4px 4px; font-size: 12px; }
 
-  .board td.board-stat {
-    text-align: left;
-    font-size: 15px;
-    border-left: 0 !important;
-  }
-
-  .board td.board-stat::before {
-    content: attr(data-label);
-    display: block;
-    font: 400 9px/1.4 var(--f-pixel);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--bark-soft);
-    overflow-wrap: anywhere;
-  }
-
-  .board td.board-player-label {
-    display: block;
-    grid-column: 2 / -1;
-    margin-top: 10px;
-    font: 400 9px/1.4 var(--f-pixel);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--rust);
-  }
-
-  .board td.board-stat:nth-child(3), .board td[data-label="Coins"] { grid-column: 2; }
-  .board td.board-stat--player { padding-top: 2px; }
+  .board-chogot-inner { gap: 8px; }
+  .board-sprite-box { width: 32px; height: 32px; }
+  .board-sprite { --cell: calc(var(--frame) * 2px); }
+  .board-name { font-size: 12px; }
+  .board-kind { font-size: 12px; line-height: 1.3; }
 }
 
 .live-link {

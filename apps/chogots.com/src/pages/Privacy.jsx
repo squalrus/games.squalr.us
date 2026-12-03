@@ -12,7 +12,7 @@ export default function Privacy() {
     <article className="doc">
       <div className="crumb"><Link to="/">Chogots</Link> ▸ Legal</div>
       <h1>Privacy Policy</h1>
-      <p className="doc-meta">Last updated: December 3, 2026</p>
+      <p className="doc-meta">Last updated: December 3, 2026 (leaderboard boards)</p>
 
       <p>SQUALRUS GAMES LLC ("we", "us") makes Chogots (the "Game") and runs chogots.com (this "Website"). This policy explains what the Game and this Website collect, why, how long we keep it, and how to turn it off or have it deleted. For our other games, see the <a href="https://games.squalr.us/privacy">Squalrus Games privacy policy</a>.</p>
 
@@ -71,7 +71,7 @@ export default function Privacy() {
       <h2>The leaderboard (opt-in)</h2>
       <p>The leaderboard on this Website is <strong>off by default</strong>. You can turn it on in <strong>Settings → Leaderboard</strong>, which needs Online on. The game asks you to confirm first.</p>
       <ul>
-        <li><strong>What's shown, publicly, to anyone:</strong> your chogot's name, species, growth stage, level, age and care score, and your coins collected, minigames played and challenges completed (across all the chogots you've raised).</li>
+        <li><strong>What's shown, publicly, to anyone:</strong> your chogot's name, species, growth stage, level, age and care score, and your coins collected, minigames played and challenges completed, and your Gem Match and Gem Breaker results (best Endless round or wall, wins, and gems matched or bricks broken), all across the chogots you've raised.</li>
         <li><strong>Your name in the yard:</strong> while you're on the leaderboard, your chogot's name also shows as a bubble over it when it appears among the active chogots on the home page.</li>
         <li><strong>What's never shown:</strong> your anonymous ID, your friend code, or anything about your device.</li>
         <li><strong>Turning it off,</strong> or turning Online off, removes you from the leaderboard, and your name from the yard, the next time the page loads.</li>

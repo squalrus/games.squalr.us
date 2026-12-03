@@ -1,5 +1,6 @@
 // Preview the live sections and the leaderboard without the backend, in dev or on any deploy:
-//   ?mock          48 active chogots, totals to match, and 48 leaderboard entries
+//   ?mock          48 active chogots, totals to match, and 48 leaderboard players
+//                  (each board tab ranks the same players; some haven't played a gem game)
 //   ?mock=300      that many (more than the yard holds, so it samples; the leaderboard stops at 100)
 //   ?mock=0        nobody playing: the empty states
 //   ?mock=error    the backend is down: the fallbacks
@@ -58,11 +59,36 @@ export function mockLive({ mode, count }) {
   return new Promise((resolve) => setTimeout(() => resolve({ chogots, stats }), 400));
 }
 
-export function mockLeaderboard({ mode, count }) {
+// What each board ranks by (k1, then k2) and who it lists, like get_leaderboard's p_board.
+const BOARD_KEYS = {
+  level: { k: (r) => [r.level, r.life_score], keep: () => true },
+  challenges: { k: (r) => [r.challenges_completed, r.level], keep: (r) => r.challenges_completed > 0 },
+  gem_match: { k: (r) => [r.gem_match_best_round, r.gem_match_wins], keep: (r) => r.gem_match_best_round > 0 || r.gem_match_wins > 0 },
+  gem_breaker: { k: (r) => [r.gem_breaker_best_wall, r.gem_breaker_wins], keep: (r) => r.gem_breaker_best_wall > 0 || r.gem_breaker_wins > 0 },
+};
+
+// The same players every time a tab is opened, so switching tabs compares like with like.
+let mockPlayers = null;
+
+export function mockLeaderboard({ mode, count }, board = 'level') {
   if (mode === 'loading') return new Promise(() => {});
   if (mode === 'error') return new Promise((_, reject) => setTimeout(() => reject(new Error('mock error')), 600));
 
-  const rows = Array.from({ length: Math.min(count, 100) }, (_, i) => {
+  if (!mockPlayers || mockPlayers.length !== Math.min(count, 100)) mockPlayers = makePlayers(count);
+  const { k, keep } = BOARD_KEYS[board] || BOARD_KEYS.level;
+  // Ranked like the server: k1, then k2; ties share a rank (1, 2, 2, 4).
+  const rows = mockPlayers.filter(keep).map((r) => ({ ...r }));
+  rows.sort((a, b) => k(b)[0] - k(a)[0] || k(b)[1] - k(a)[1]);
+  rows.forEach((row, i) => {
+    const prev = rows[i - 1];
+    const same = prev && k(prev)[0] === k(row)[0] && k(prev)[1] === k(row)[1];
+    row.rank = same ? prev.rank : i + 1;
+  });
+  return new Promise((resolve) => setTimeout(() => resolve(rows), 400));
+}
+
+function makePlayers(count) {
+  return Array.from({ length: Math.min(count, 100) }, (_, i) => {
     const r = Math.random();
     const lifeStage = r < 0.15 ? 2 : r < 0.25 ? 3 : 0; // some hatchlings, some passed
     const level = lifeStage === 2 ? 1 + rnd(4) : 4 + rnd(16);
@@ -77,14 +103,15 @@ export function mockLeaderboard({ mode, count }) {
       life_score: rnd(4) * 10 + 55 + (rnd(2) ? 0.5 : 0),
       coins_collected: level * 900 + pastLives * 12000 + rnd(800),
       minigames_played: level * 3 + pastLives * 40 + rnd(10),
-      challenges_completed: level * 2 + pastLives * 25 + rnd(5),
+      // Some have never done a challenge; plenty haven't touched one gem game or the other.
+      challenges_completed: rnd(6) === 0 ? 0 : level * 2 + pastLives * 25 + rnd(5),
+      // Coarse, so ties happen.
+      gem_match_best_round: rnd(3) === 0 ? 0 : 1 + rnd(12),
+      gem_match_wins: rnd(4) === 0 ? 0 : rnd(5) * 4,
+      gem_match_matches: 40 + rnd(3000),
+      gem_breaker_best_wall: rnd(2) === 0 ? 0 : 1 + rnd(9),
+      gem_breaker_wins: rnd(3) === 0 ? 0 : rnd(4) * 3,
+      gem_breaker_bricks: 20 + rnd(5000),
     };
   });
-  // Ranked like the server: level, then care score; ties share a rank (1, 2, 2, 4).
-  rows.sort((a, b) => b.level - a.level || b.life_score - a.life_score);
-  rows.forEach((row, i) => {
-    const prev = rows[i - 1];
-    row.rank = prev && prev.level === row.level && prev.life_score === row.life_score ? prev.rank : i + 1;
-  });
-  return new Promise((resolve) => setTimeout(() => resolve(rows), 400));
 }

@@ -2,6 +2,26 @@
 
 User-visible changes, newest first. Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format and [semver](https://semver.org/) versioning.
 
+## [0.5.0] — 2026-12-03
+
+### Added
+
+- **Leaderboard tabs.** Four boards: **Level** (the default, as before), **Challenges** (daily and weekly challenges completed across every chogot, then level), **Gem Match** (best Endless round, then wins on Easy and Hard) and **Gem Breaker** (best Endless wall, then wins). The last three list only players with something to rank, with their own empty states. Every board shows the chogot's level, age and care, then three player numbers led by the one it ranks by, which is highlighted: Gem Match shows best round, wins and matches; Gem Breaker shows best wall, wins and bricks. The pick is in the URL (`/leaderboard?board=gem_match`), so a board can be linked to. Tabs work with arrow keys, Home and End, and sit in two rows on phones. Each board loads when first opened and is kept, so switching back is instant; switching tabs doesn't scroll the page. `?mock` ranks the same players on every board. Needs the chogots repo's `20261214000000_leaderboard_boards.sql`, which adds `p_board` and the gem columns to `get_leaderboard`. (`src/pages/Leaderboard.jsx`, `src/lib/useLeaderboard.js`, `src/lib/api.js`, `src/lib/mock.js`, `src/components/Layout.jsx`, `src/style.css`, `README.md`)
+- **Google Analytics.** chogots.com's own GA4 property (`G-7709QEGGX2`) is set in `.env`, so production builds load it. GA4's enhanced measurement records page changes. (`.env`, `README.md`)
+
+### Changed
+
+- **The leaderboard stays a table on phones** (760px and narrower), instead of turning each row into a card. It's tighter: rank, the chogot (a 2x sprite, name, species and stage), and the board's two key numbers. Level shows level and care; Challenges shows challenges and level; Gem Match shows best round and wins; Gem Breaker shows best wall and wins. The other columns and the group headings hide. (`src/pages/Leaderboard.jsx`, `src/style.css`)
+- **Privacy policy:** the leaderboard's list of what's shown now includes Gem Match and Gem Breaker results. (`src/pages/Privacy.jsx`)
+
+### Checked
+
+- **The live sections against real data** (the backlog item). On 2026-12-03 all three functions returned well-formed data with the names migration applied: 4 active chogots, all named (on the leaderboard), species 0 and 1, grown-ups and a hatchling; site totals with `active_chogots` 4; and 4 leaderboard entries with distinct ranks. The shapes match what `src/lib/api.js` expects. Still to check by eye on the deployed site: tile sizes and the phone layout.
+
+### Removed
+
+- **`BACKLOG.md`.** Both open items shipped above, and chogots.com's work is now asked for directly. The repo's `CLAUDE.md` says so.
+
 ## [0.4.0] — 2026-12-03
 
 ### Added
