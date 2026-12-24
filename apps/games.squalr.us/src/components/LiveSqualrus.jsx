@@ -2,20 +2,21 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { MARK_PATHS, PALETTES } from './SqualrusMark.jsx';
 import { playSqualrus } from '../lib/arcadeSounds.js';
 
-// The squalrus on the title screen, alive: now and then he blinks, looks around, twitches an ear or
-// wiggles his tail, and clicking him gets one of those and a noise. Everything moves in whole pixels
+// The squalrus on the title screen, alive: now and then he blinks, looks around, twitches an ear, or
+// wiggles his tail or nose, and clicking him gets one of those and a noise. Everything moves in whole pixels
 // of the mark's 16×16 grid, and at rest he's identical to SqualrusMark.
 
-const REST = { eyes: 'ahead', ear: false, tail: 0 };
+const REST = { eyes: 'ahead', ear: false, tail: 0, nose: 0 };
 
 // Each action is a list of [pose, milliseconds]; he goes back to REST after the last one.
 // eyes: where he's looking, or 'shut'. There's no 'left': it would put an eye on the edge of his face.
-// tail: which way the top leans.
+// tail: which way the top leans. nose: which way it's scrunched.
 const ACTIONS = {
   blink: [[{ eyes: 'shut' }, 130], [{}, 140], [{ eyes: 'shut' }, 110]],
   look: [[{ eyes: 'right' }, 750], [{}, 140], [{ eyes: 'up' }, 650]],
   ear: [[{ ear: true }, 90], [{}, 90], [{ ear: true }, 90], [{}, 220], [{ ear: true }, 90]],
   tail: [[{ tail: -1 }, 120], [{}, 90], [{ tail: 1 }, 120], [{}, 90], [{ tail: -1 }, 120], [{}, 90], [{ tail: 1 }, 120]],
+  nose: [[{ nose: -1 }, 100], [{}, 70], [{ nose: 1 }, 100], [{}, 70], [{ nose: -1 }, 100], [{}, 70], [{ nose: 1 }, 100]],
 };
 const EYE_SHIFT = { ahead: '0 0', shut: '0 0', right: '1 0', up: '0 -1' };
 const NAMES = Object.keys(ACTIONS);
@@ -86,13 +87,13 @@ export default function LiveSqualrus({ className }) {
           <path fill={colors.tail} d={TAIL_TOP} />
           <path fill={colors.shade} d={SHADE_TOP} />
         </g>
-        <path fill={colors.snout} d={MARK_PATHS.snout} />
+        <path fill={colors.snout} d={MARK_PATHS.snout + MARK_PATHS.nose} />
         <path
           fill={pose.eyes === 'shut' ? colors.shade : colors.eye}
           d={MARK_PATHS.eye}
           transform={`translate(${EYE_SHIFT[pose.eyes]})`}
         />
-        <path fill={colors.nose} d={MARK_PATHS.nose} />
+        <path fill={colors.nose} d={MARK_PATHS.nose} transform={`translate(${pose.nose} 0)`} />
         <path fill={colors.tusk} d={MARK_PATHS.tusk} />
       </svg>
     </button>
