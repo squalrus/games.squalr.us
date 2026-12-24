@@ -42,4 +42,4 @@ No open limitations.
 ### Generic privacy policy linking to chogots.com
 **Type:** improvement
 **Why** — chogots.com now has its own, Chogots-specific privacy policy, so the full Chogots section here is a second copy that can drift.
-**Notes:** Do this once chogots.com is live. Make `/privacy` generic (no accounts, ads or purchases in any game; Infinity Space collects nothing; Chogots has its own policy at chogots.com/privacy, with a link; keep the website's Google Analytics disclosure). Then change the Google Play listing's privacy URL to `https://chogots.com/privacy`. Keep the link here, since the old URL may still be cached in places.
+**Notes:** Do this once chogots.com is live. Make `/privacy` generic (no ads in any game; Infinity Space collects nothing; Spored has accounts and its own policy at tryspored.com/privacy, already linked; Chogots has its own policy at chogots.com/privacy, with a link; keep the website's Google Analytics disclosure). Then change the Google Play listing's privacy URL to `https://chogots.com/privacy`. Keep the link here, since the old URL may still be cached in places.

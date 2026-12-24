@@ -38,9 +38,11 @@ Name note: use **Squalrus Games** on LinkedIn, not SQUALRUS GAMES LLC. The legal
 ```text
 Squalrus Games is an independent game studio based in Seattle, Washington. We make small games, try out strange ideas, and build software that no one asked for — then finish it anyway, out of spite.
 
-Our games are self-published and deliberately small. None of them require an account, and none of them collect personal data.
+Our games are self-published and deliberately small.
 
 What we're making:
+
+▸ Spored — A neighborhood check-in game. Check in at local cafés, shops and parks, collect the mushroom that grows at each one, and climb the leaderboard with your neighbors. Free, on the web, live in 12 Seattle neighborhoods: tryspored.com
 
 ▸ Chogots — A pocket creature-care game with a deadpan sense of humor. Feed it, play Gem Match to keep it happy, and check back later. It's probably fine. Pixel art, Android, in open testing on Google Play now.
 

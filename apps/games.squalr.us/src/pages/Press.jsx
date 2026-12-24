@@ -9,7 +9,7 @@ const FACTS = [
   ['Developer / publisher', 'SQUALRUS GAMES LLC'],
   ['Based in', 'Seattle, Washington'],
   ['Team', 'One person, six job titles'],
-  ['Games', 'Chogots, Infinity Space'],
+  ['Games', 'Spored, Chogots, Infinity Space'],
   ['Website', <a key="site" href="https://games.squalr.us/">games.squalr.us</a>],
   ['Press contact', <a key="mail" href="mailto:games@squalr.us?subject=Press">games@squalr.us</a>],
 ];
@@ -17,6 +17,21 @@ const FACTS = [
 const GAMES = [
   {
     tag: 'Game 01',
+    name: 'Spored',
+    tone: 'spored',
+    tagline: 'Your neighborhood is a network. Grow it.',
+    description: 'A neighborhood check-in game. Check in at local cafés, shops and parks to earn points and badges, collect the mushroom that grows at each one, take on challenges, and climb the leaderboard with your neighbors.',
+    rows: [
+      ['Genre', 'Location-based, casual — neighborhood check-ins'],
+      ['Features', 'Check-ins · points, levels and badges · mushroom collection · challenges · neighborhood leaderboards · local events'],
+      ['Platforms', 'Web, on phone or desktop. Can be added to a phone\'s home screen'],
+      ['Status', 'Live beta in 12 Seattle neighborhoods. Free'],
+      ['Website', <a key="spored" href="https://tryspored.com/">tryspored.com</a>],
+    ],
+    anchor: '/#spored',
+  },
+  {
+    tag: 'Game 02',
     name: 'Chogots',
     tone: 'chogots',
     tagline: "It's probably fine.",
@@ -30,7 +45,7 @@ const GAMES = [
     anchor: '/#chogots',
   },
   {
-    tag: 'Game 02',
+    tag: 'Game 03',
     name: 'Infinity Space',
     tone: 'infinity',
     tagline: 'Worlds that never end.',
@@ -116,12 +131,12 @@ function Swatch({ name, hex, use }) {
 export default function Press() {
   useSeo({
     title: 'Press Kit — Squalrus Games',
-    description: 'Press kit and brand guide for Squalrus Games: studio facts, game fact sheets for Chogots and Infinity Space, Chogots key art, logo downloads, colors, and type.',
+    description: 'Press kit and brand guide for Squalrus Games: studio facts, game fact sheets for Spored, Chogots and Infinity Space, Chogots key art, logo downloads, colors, and type.',
     path: '/press',
   });
 
   return (
-    <DocPage crumb="Press" title="Press Kit" meta="Brand & press resources · Updated October 16, 2026" wide>
+    <DocPage crumb="Press" title="Press Kit" meta="Brand & press resources · Updated December 24, 2026" wide>
       <p className="lede">Everything you need to write about Squalrus Games: who we are, what we're making, and how to use the squalrus. For anything that isn't here, email <a href="mailto:games@squalr.us?subject=Press">games@squalr.us</a>.</p>
 
       <section className="press-section" aria-labelledby="press-studio">
@@ -129,7 +144,7 @@ export default function Press() {
         <div className="press-split">
           <div>
             <p>Squalrus Games is an independent studio based in Seattle, Washington. We make small games, try out strange ideas, and build software that no one asked for — then finish it anyway, out of spite.</p>
-            <p>Our games are self-published and deliberately small. A creature that's probably fine. A space shooter that goes on forever. None of them require an account, and none of them collect personal data.</p>
+            <p>Our games are self-published and deliberately small. A neighborhood full of mushrooms. A creature that's probably fine. A space shooter that goes on forever. What each one collects, if anything, is in our <Link to="/privacy">privacy policy</Link>.</p>
           </div>
           <dl className="fact-sheet">
             {FACTS.map(([label, value]) => (
@@ -275,6 +290,7 @@ export default function Press() {
         <h2 id="press-name"><span className="section-num">06</span>Writing about us</h2>
         <ul className="naming">
           <li><b>Squalrus Games</b> in running text. <b>SQUALRUS GAMES LLC</b> only where the legal entity matters.</li>
+          <li><b>Spored</b>, one word, capital S. The site is tryspored.com.</li>
           <li><b>Chogots</b>, one word. A single creature is a chogot.</li>
           <li><b>Infinity Space</b>, two words, never “InfinitySpace”.</li>
           <li>The name is a squirrel and a walrus. So is the logo.</li>

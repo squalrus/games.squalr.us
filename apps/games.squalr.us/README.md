@@ -1,6 +1,6 @@
 # Squalrus Games — games.squalr.us
 
-The studio site for games.squalr.us, in `apps/games.squalr.us/` of this repo. Paths below are relative to this folder. It's the marketing site for Squalrus Games' titles, built as a small React + React Router single-page app (Vite). A single homepage with a section per game — currently Chogots and Infinity Space — plus shared Privacy/Support pages covering every title.
+The studio site for games.squalr.us, in `apps/games.squalr.us/` of this repo. Paths below are relative to this folder. It's the marketing site for Squalrus Games' titles, built as a small React + React Router single-page app (Vite). A single homepage with a section per game — currently Spored, Chogots and Infinity Space — plus shared Privacy/Support pages covering every title.
 
 The animated starfield background is generated entirely on `<canvas>` at load time (`src/lib/starfield.js`) — no image assets to ship. Drag to pan; it idles with a slow auto-drift otherwise. It only mounts on the landing page, which scrolls independently over the fixed background (`.home-page` in `src/style.css`) so more game sections can be added without needing their own routes.
 
@@ -54,6 +54,12 @@ Outputs static files to `dist/`. The Azure Static Web Apps deploy workflow (`.gi
 | `src/components/StarfieldBackground.jsx` | Mounts the procedural starfield canvas behind the homepage |
 | `src/components/SiteHeader.jsx` | Fixed header — brand mark plus nav (homepage section deep links, About, Careers) |
 | `src/components/SiteFooter.jsx` | Shared arcade footer — lockup, legal line, Privacy/Support/Press Kit/email links, 88×31 badges |
+| `src/components/TitleScreen.jsx` | The homepage's arcade title screen: HUD, logo, game menu (arrow keys work) and CRT effect. Its game list is separate from the header's |
+| `src/components/LiveSqualrus.jsx` | The title screen's squalrus, with idle animations and a click reaction |
+| `src/lib/arcadeSounds.js` | The title screen's synthesized sounds: menu move, select, coin drop and squalrus |
+| `src/components/PhoneFrame.jsx` | An app screenshot inside a phone shell, used in the Spored section |
+| `src/components/SporedBackground.jsx` | The hill and mushrooms behind the Spored section |
+| `public/spored/` | Spored's icon and app screenshots, copied from the Spored repo (`blockwise/apps/marketing/src/`) |
 | `src/lib/starfield.js` | Procedural nebula/galaxy canvas generator + parallax drag/drift camera |
 | `src/lib/seo.js` | `useSeo()` hook — sets per-route title, meta description, OG/Twitter description, and canonical URL |
 | `src/style.css` | Brand tokens (`:root`), layout, pixel primitives, typography, animations |
@@ -63,6 +69,6 @@ Outputs static files to `dist/`. The Azure Static Web Apps deploy workflow (`.gi
 
 ## SEO
 
-- `index.html` carries the global `<meta>`/Open Graph/Twitter Card defaults (an `Organization` JSON-LD block for Squalrus Games, plus one `VideoGame` JSON-LD block per game); `src/lib/seo.js`'s `useSeo()` hook overrides title/description/canonical per route on top of that baseline.
+- `index.html` carries the global `<meta>`/Open Graph/Twitter Card defaults (an `Organization` JSON-LD block for Squalrus Games, plus one `VideoGame` JSON-LD block per game; Spored's is also a `WebApplication`); `src/lib/seo.js`'s `useSeo()` hook overrides title/description/canonical per route on top of that baseline.
 - No `og:image`/social preview image exists yet — neither game has shipped key art. Infinity Space has a tracked backlog item for this (see [Logo and Icon Design](https://github.com/squalrus/infinity-space/blob/main/BACKLOG.md#logo-and-icon-design) in its own repo); Chogots doesn't yet. Add `og:image`/`twitter:image` meta tags once art ships for a game.
 - `public/robots.txt` and `public/sitemap.xml` are static files served as-is by Vite/Azure Static Web Apps — `staticwebapp.config.json`'s SPA fallback explicitly excludes `.txt`/`.xml` so they aren't rewritten to `index.html`.

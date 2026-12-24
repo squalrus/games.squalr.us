@@ -4,6 +4,7 @@ import SqualrusMark from './SqualrusMark.jsx';
 
 // Game links deep-link to homepage sections; Layout scrolls to the hash on navigation.
 const NAV_ITEMS = [
+  { to: '/#spored', label: 'Spored' },
   { to: '/#chogots', label: 'Chogots' },
   { to: '/#infinity-space', label: 'Infinity Space' },
   { to: '/about', label: 'About' },

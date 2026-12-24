@@ -76,9 +76,9 @@ export default function About() {
 
       <p>Squalrus Games is an independent studio based in Seattle, Washington. We make small games, try out strange ideas, and build software that no one asked for — then finish it anyway, out of spite.</p>
 
-      <p>Our games are self-published and deliberately small. A creature that's probably fine. A space shooter that goes on forever. We aim for entertaining, occasionally sarcastic, and fun to play for more than one sitting. If that sounds like a low bar, that's intentional; we like to clear it.</p>
+      <p>Our games are self-published and deliberately small. A neighborhood full of mushrooms. A creature that's probably fine. A space shooter that goes on forever. We aim for entertaining, occasionally sarcastic, and fun to play for more than one sitting. If that sounds like a low bar, that's intentional; we like to clear it.</p>
 
-      <p>See what we're working on: <Link to="/#chogots">Chogots</Link> and <Link to="/#infinity-space">Infinity Space</Link>.</p>
+      <p>See what we're working on: <Link to="/#spored">Spored</Link>, <Link to="/#chogots">Chogots</Link> and <Link to="/#infinity-space">Infinity Space</Link>.</p>
 
       <h2>The team</h2>
       <p>A small but dedicated staff, each a specialist in their field.</p>

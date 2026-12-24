@@ -11,7 +11,7 @@ export const MARK_PATHS = {
 };
 
 // `dark` is for dark grounds (the default); `light` darkens the cyan and inks the tusks so they don't vanish on cream/white.
-const PALETTES = {
+export const PALETTES = {
   dark: { body: '#2de2e6', tail: '#9af3f3', shade: '#1a8f9c', snout: '#c8fbf5', eye: '#06131a', nose: '#ff4f9a', tusk: '#fff1d0' },
   light: { body: '#1bb8bd', tail: '#6fd9db', shade: '#157a86', snout: '#c8fbf5', eye: '#231a14', nose: '#ff4f9a', tusk: '#231a14' },
 };
