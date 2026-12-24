@@ -1,16 +1,9 @@
-import { Link } from 'react-router-dom';
 import StarfieldBackground from '../components/StarfieldBackground.jsx';
 import PixelBackground from '../components/PixelBackground.jsx';
-import SqualrusMark from '../components/SqualrusMark.jsx';
+import TitleScreen from '../components/TitleScreen.jsx';
 import SporedBackground from '../components/SporedBackground.jsx';
 import PhoneFrame from '../components/PhoneFrame.jsx';
 import { useSeo } from '../lib/seo.js';
-
-const GAMES = [
-  { to: '/#spored', name: 'Spored', platforms: 'Web · Live beta' },
-  { to: '/#chogots', name: 'Chogots', platforms: 'Android · Testing' },
-  { to: '/#infinity-space', name: 'Infinity Space', platforms: 'Android · Xbox · Steam' },
-];
 
 const SPORED_URL = 'https://tryspored.com/';
 const SPORED_NEIGHBORHOODS_URL = 'https://app.tryspored.com/neighborhoods';
@@ -53,46 +46,7 @@ export default function Home() {
 
   return (
     <div className="panels">
-      <section className="panel panel--brand dots" aria-label="Intro">
-        <div className="glow" aria-hidden="true"></div>
-
-        <div className="hud" aria-hidden="true">
-          <span><b>1UP</b> 000000</span>
-          <span><b>Hi-score</b> 0133742</span>
-          <span className="hud-credit"><b>Credit</b> 02</span>
-        </div>
-
-        <div className="panel-content">
-          <SqualrusMark size={176} className="hero-mark" />
-
-          <h1 className="hero-title">Squalrus</h1>
-          <div className="hero-sub" aria-hidden="true">
-            <span className="rule"></span>
-            <span className="hero-games">Games</span>
-            <span className="rule"></span>
-          </div>
-
-          <p className="hero-tagline">Small, focused games.</p>
-          <p className="subhead">We make small games and finish them. Pick one below to see what we're working on.</p>
-
-          <div className="select-frame px">
-            <nav className="select-menu px" aria-label="Games">
-              <div className="select-title">— Select game —</div>
-              {GAMES.map(({ to, name, platforms }) => (
-                <Link key={to} to={to} className="select-item">
-                  <span className="select-name">
-                    <span className="cursor blink" aria-hidden="true">▶</span>{name}
-                  </span>
-                  <span className="select-platforms">{platforms}</span>
-                </Link>
-              ))}
-            </nav>
-          </div>
-        </div>
-
-        <Link to="/#spored" className="press-start blink">▼ Press start ▼</Link>
-        <div className="scan" aria-hidden="true"></div>
-      </section>
+      <TitleScreen />
 
       <section className="panel panel--spored" id="spored">
         <SporedBackground />

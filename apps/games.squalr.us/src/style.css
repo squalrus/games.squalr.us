@@ -283,7 +283,7 @@ a:hover {
   justify-content: center;
   overflow: hidden;
   text-align: center;
-  padding: clamp(88px, 12vh, 160px) var(--gutter-r) clamp(88px, 12vh, 160px) var(--gutter);
+  padding: clamp(60px, 8vh, 160px) var(--gutter-r) clamp(60px, 8vh, 160px) var(--gutter);
   scroll-margin-top: var(--header-h);
 }
 
@@ -321,9 +321,41 @@ a:hover {
 
 /* ── Brand hero (title screen) ── */
 
+/* The title screen fits one window, like an arcade cabinet. --u is one design pixel: 1px in a tall
+   window, less in a short one. --fixed is the height that doesn't scale (header, menu, padding). */
 .panel--brand {
+  --vh: 100vh;
+  --fixed: 420px;
+  --u: clamp(0.5px, calc((var(--vh) - var(--fixed)) / 500), 1px);
   background-color: var(--void);
-  padding-top: clamp(96px, 14vh, 160px);
+  padding-top: 60px;
+  padding-bottom: 68px;
+}
+
+@supports (height: 100svh) {
+  .panel--brand {
+    --vh: 100svh;
+  }
+}
+
+/* Short windows: a tighter menu leaves more room for the title. */
+@media (max-height: 760px) {
+  .panel--brand {
+    --fixed: 370px;
+  }
+
+  .panel--brand .select-menu {
+    gap: 0;
+    padding: 12px 16px;
+  }
+
+  .panel--brand .select-title {
+    padding-bottom: 4px;
+  }
+
+  .panel--brand .select-item {
+    min-height: 36px;
+  }
 }
 
 .glow {
@@ -333,12 +365,70 @@ a:hover {
   background: radial-gradient(ellipse 620px 420px at 50% 42%, rgba(45, 226, 230, 0.13), transparent 70%);
 }
 
-.scan {
+/* CRT screen over the title: scanlines and a red/green/blue phosphor grille, darker toward the edges. */
+.crt {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: 5;
+  overflow: hidden;
   pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px);
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.34) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(255, 60, 60, 0.05) 0 1px, rgba(60, 255, 120, 0.035) 1px 2px, rgba(60, 120, 255, 0.05) 2px 3px);
+}
+
+/* The tube's rounded corners, with a faint glass edge. */
+.crt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: clamp(20px, 3vw, 44px);
+  box-shadow: 0 0 0 60px #000000, inset 0 0 0 1px rgba(143, 168, 173, 0.16), inset 0 0 70px rgba(45, 226, 230, 0.07);
+}
+
+/* Slight brightness flicker. Kept faint: it should read as an old tube, never as flashing. */
+.crt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(160, 240, 245, 0.022);
+  animation: crt-flicker 4s steps(1) infinite;
+}
+
+/* The refresh band that rolls down the screen. */
+.crt i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 22%;
+  background: linear-gradient(to bottom, transparent, rgba(160, 240, 245, 0.055) 80%, transparent);
+  animation: crt-roll 8s linear infinite;
+}
+
+@keyframes crt-flicker {
+  0%, 100% { opacity: 1; }
+  22% { opacity: 0.4; }
+  26% { opacity: 1; }
+  61% { opacity: 0.6; }
+  68% { opacity: 1; }
+}
+
+@keyframes crt-roll {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(560%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt::after,
+  .crt i {
+    animation: none;
+  }
+
+  .crt i {
+    display: none;
+  }
 }
 
 .hud {
@@ -352,6 +442,26 @@ a:hover {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--phosphor);
+}
+
+.hud {
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Looks like the rest of the HUD on purpose; see insertCoin in TitleScreen.jsx. */
+.hud-credit {
+  margin: -12px;
+  padding: 12px;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  cursor: inherit;
+  user-select: none;
+  pointer-events: auto;
 }
 
 .hud b {
@@ -378,19 +488,17 @@ a:hover {
 }
 
 .hero-mark {
+  /* Whole multiples of the mark's 16px grid only. */
+  width: calc(176 * var(--u));
+  width: round(down, calc(176 * var(--u)), 16px);
+  height: auto;
+  aspect-ratio: 1;
   filter: drop-shadow(0 0 28px rgba(45, 226, 230, 0.35));
 }
 
-@media (max-width: 640px) {
-  .hero-mark {
-    width: 128px;
-    height: 128px;
-  }
-}
-
 .hero-title {
-  margin: 28px 0 0;
-  font: 700 clamp(40px, 12vw, 104px)/1 var(--f-pixel);
+  margin: calc(28 * var(--u)) 0 0;
+  font: 700 clamp(40px, min(12vw, 104 * var(--u)), 104px)/1 var(--f-pixel);
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--phosphor);
@@ -398,7 +506,7 @@ a:hover {
 }
 
 .hero-sub {
-  margin-top: 18px;
+  margin-top: calc(18 * var(--u));
   display: flex;
   align-items: center;
   gap: 20px;
@@ -417,20 +525,28 @@ a:hover {
 }
 
 .hero-tagline {
-  margin: 36px 0 0;
-  font: 500 clamp(24px, 4vw, 32px)/1.2 var(--f-display);
+  margin: calc(36 * var(--u)) 0 0;
+  font: 500 clamp(22px, min(4vw, 32 * var(--u)), 32px)/1.2 var(--f-display);
   color: var(--phosphor);
 }
 
 .panel--brand .subhead {
-  margin-top: 12px;
-  max-width: 520px;
-  font-size: 18px;
+  margin-top: calc(12 * var(--u));
+  max-width: 760px;
+  font-size: clamp(16px, calc(18 * var(--u)), 18px);
+  line-height: 1.5;
   color: var(--static);
 }
 
+/* The shortest windows only have room for the title and menu. */
+@media (max-height: 620px), (max-width: 640px) and (max-height: 700px) {
+  .panel--brand .subhead {
+    display: none;
+  }
+}
+
 .select-frame {
-  margin-top: 36px;
+  margin-top: calc(36 * var(--u));
   width: 100%;
   max-width: 460px;
   padding: 3px;
@@ -467,6 +583,9 @@ a:hover {
 
 .select-item:hover {
   color: var(--phosphor);
+}
+
+.select-item.selected {
   background: #0f2630;
 }
 
@@ -482,10 +601,8 @@ a:hover {
   visibility: hidden;
 }
 
-/* The ▶ cursor sits on whichever item is hovered or focused, and on the first item otherwise. */
-.select-item:hover .cursor,
-.select-item:focus-visible .cursor,
-.select-menu:not(:hover):not(:focus-within) .select-item:first-of-type .cursor {
+/* The ▶ cursor sits on the item last hovered, focused or reached with the arrow keys. */
+.select-item.selected .cursor {
   visibility: visible;
 }
 
@@ -512,7 +629,7 @@ a:hover {
 
 .press-start {
   position: absolute;
-  bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
   z-index: 4;
@@ -529,7 +646,7 @@ a:hover {
   color: var(--cyan);
 }
 
-@media (max-height: 640px) {
+@media (max-height: 560px) {
   .press-start {
     display: none;
   }
@@ -1047,6 +1164,49 @@ a.px-btn:active {
 @media (prefers-reduced-motion: reduce) {
   .screens {
     animation: none;
+  }
+}
+
+/* Tighter game sections in short windows. Last, so it wins over each game's own sizes. */
+@media (min-width: 641px) and (max-height: 900px) {
+  .panel .headline {
+    font-size: clamp(48px, 9vh, 72px);
+  }
+
+  .panel .tagline {
+    margin-top: 10px;
+  }
+
+  .panel .subhead {
+    margin-top: 8px;
+    max-width: 720px;
+    line-height: 1.5;
+  }
+
+  .panel .species,
+  .panel .cta-row {
+    margin-top: 18px;
+  }
+
+  .panel .cta-note {
+    margin-top: 10px;
+    max-width: 80ch;
+  }
+
+  .panel .stats {
+    margin-top: 24px;
+  }
+
+  .panel .screens {
+    margin-top: 20px;
+  }
+
+  .screens-row {
+    padding-bottom: 12px;
+  }
+
+  .screen {
+    width: 180px;
   }
 }
 
