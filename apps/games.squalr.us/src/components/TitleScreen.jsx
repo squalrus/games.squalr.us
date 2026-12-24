@@ -11,6 +11,16 @@ const GAMES = [
 
 const MAX_CREDITS = 99;
 
+// Letters that dim for a moment now and then, each on its own clock so they never flash together.
+// `seed` keeps two words from sharing the same timings.
+function FlickerText({ text, seed = 0 }) {
+  return [...text].map((letter, i) => {
+    const n = i + seed;
+    const style = { animationDuration: `${5 + ((n * 37) % 50) / 10}s`, animationDelay: `${-((n * 53) % 90) / 10}s` };
+    return <span key={i} className="flicker" style={style} aria-hidden="true">{letter}</span>;
+  });
+}
+
 // The homepage's arcade title screen: HUD, logo and game menu behind a CRT effect.
 export default function TitleScreen() {
   const [selected, setSelected] = useState(0);
@@ -67,10 +77,10 @@ export default function TitleScreen() {
       <div className="panel-content">
         <LiveSqualrus className="hero-mark" />
 
-        <h1 className="hero-title">Squalrus</h1>
+        <h1 className="hero-title" aria-label="Squalrus"><FlickerText text="Squalrus" /></h1>
         <div className="hero-sub" aria-hidden="true">
           <span className="rule"></span>
-          <span className="hero-games">Games</span>
+          <span className="hero-games"><FlickerText text="Games" seed={8} /></span>
           <span className="rule"></span>
         </div>
 

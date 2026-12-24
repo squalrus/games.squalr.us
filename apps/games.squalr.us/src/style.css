@@ -522,6 +522,25 @@ a:hover {
   text-shadow: clamp(3px, 0.6vw, 6px) clamp(3px, 0.6vw, 6px) 0 var(--pink);
 }
 
+/* One letter of the title (FlickerText in TitleScreen.jsx): steady, with a quick double dip. */
+.flicker {
+  animation: letter-flicker 7s steps(1) infinite;
+}
+
+@keyframes letter-flicker {
+  0%, 100% { opacity: 1; }
+  46% { opacity: 0.72; }
+  47% { opacity: 1; }
+  48.5% { opacity: 0.82; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flicker {
+    animation: none;
+  }
+}
+
 .hero-sub {
   margin-top: calc(18 * var(--u));
   display: flex;
