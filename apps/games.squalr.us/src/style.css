@@ -522,17 +522,22 @@ a:hover {
   text-shadow: clamp(3px, 0.6vw, 6px) clamp(3px, 0.6vw, 6px) 0 var(--pink);
 }
 
-/* One letter of the title (FlickerText in TitleScreen.jsx): steady, with a quick double dip. */
+/* One letter of the title (FlickerText in TitleScreen.jsx): steady, then a stutter like a failing neon tube.
+   The cycle is around 50s, so the whole burst (1.1% of it) takes about half a second. */
 .flicker {
-  animation: letter-flicker 7s steps(1) infinite;
+  animation: letter-flicker 50s steps(1) infinite;
 }
 
 @keyframes letter-flicker {
   0%, 100% { opacity: 1; }
-  46% { opacity: 0.72; }
-  47% { opacity: 1; }
-  48.5% { opacity: 0.82; }
-  50% { opacity: 1; }
+  50% { opacity: 0.35; }
+  50.1% { opacity: 1; }
+  50.25% { opacity: 0.5; }
+  50.35% { opacity: 0.95; }
+  50.6% { opacity: 0.25; }
+  50.85% { opacity: 0.85; }
+  50.95% { opacity: 0.4; }
+  51.1% { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

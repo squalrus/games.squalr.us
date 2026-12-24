@@ -11,12 +11,13 @@ const GAMES = [
 
 const MAX_CREDITS = 99;
 
-// Letters that dim for a moment now and then, each on its own clock so they never flash together.
-// `seed` keeps two words from sharing the same timings.
+// Neon letters: each stutters once every 36–65 seconds, spread out so it's one letter every few
+// seconds and never the whole word. `seed` keeps two words from sharing the same timings.
 function FlickerText({ text, seed = 0 }) {
   return [...text].map((letter, i) => {
     const n = i + seed;
-    const style = { animationDuration: `${5 + ((n * 37) % 50) / 10}s`, animationDelay: `${-((n * 53) % 90) / 10}s` };
+    const seconds = 36 + ((n * 37) % 30);
+    const style = { animationDuration: `${seconds}s`, animationDelay: `${(-((n * 0.618) % 1) * seconds).toFixed(2)}s` };
     return <span key={i} className="flicker" style={style} aria-hidden="true">{letter}</span>;
   });
 }
