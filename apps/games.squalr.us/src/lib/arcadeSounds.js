@@ -64,7 +64,7 @@ export function scheduleSelect(ctx, at) {
   });
 }
 
-// What a squalrus says: a deep, gravelly walrus "hronk", then a bit of squirrel chatter.
+// What a squalrus says: a deep, gravelly walrus "hronk" with squirrel chatter over it.
 export function scheduleSqualrus(ctx, at) {
   const pitch = 0.9 + Math.random() * 0.25; // never quite the same twice
   const length = 0.55;
@@ -108,7 +108,7 @@ export function scheduleSqualrus(ctx, at) {
     osc.stop(at + length);
   }
 
-  for (const delay of [0.6, 0.68, 0.76]) {
+  for (const delay of [0.14, 0.22, 0.3]) {
     tone(ctx, at + delay, { type: 'triangle', from: 2500 * pitch, to: 1500 * pitch, level: 0.13, length: 0.055 });
   }
 }
