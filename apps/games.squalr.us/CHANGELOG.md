@@ -2,6 +2,21 @@
 
 User-visible changes, newest first. Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format and [semver](https://semver.org/) versioning.
 
+## [0.6.0] — 2026-12-24
+
+### Added
+
+- **Spored on the homepage.** Spored, our neighborhood check-in game, is now the first game: its own section with five app screenshots in phone frames, links to find a neighborhood and to tryspored.com, and entries in the header menu and the "Select game" list. Chogots is now Game 02 and Infinity Space Game 03. (`src/pages/Home.jsx`, `src/components/PhoneFrame.jsx`, `src/components/SporedBackground.jsx`, `src/components/SiteHeader.jsx`, `src/style.css`, `public/spored/`)
+- **Spored in search metadata, the press kit, About and Support.** Page descriptions name all three games, and Spored has its own structured data and Press fact sheet. (`index.html`, `src/pages/`, `public/sitemap.xml`)
+- **App icon beside the Chogots title.** It matches the icon in the Spored section. (`src/pages/Home.jsx`, `src/style.css`)
+- **Spored game bio.** The source of truth for Spored's copy. (`docs/game-bio-spored.md`)
+
+### Changed
+
+- **The header menu collapses at 1080px wide** (was 960px), to make room for the Spored link. (`src/style.css`)
+- **Chogots sections use the game's new fonts.** The title, tagline, species names and stat numbers are in Fredoka, and descriptions in Nunito, matching Chogots v0.63.0. They replace Silkscreen and Chivo. (`index.html`, `src/style.css`)
+- **Privacy policy covers Spored.** Spored has accounts and uses your location at check-in, so the policy no longer says none of our games do. It has a short Spored summary that links to tryspored.com/privacy. The Press page, the Support page and the LinkedIn copy drop the same outdated claims. (`src/pages/Privacy.jsx`, `src/pages/Press.jsx`, `src/pages/Support.jsx`, `docs/linkedin.md`)
+
 ## [0.5.2] — 2026-12-02
 
 ### Changed

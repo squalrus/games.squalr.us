@@ -67,7 +67,7 @@ Counts are from the game's `ActionCatalog.cs` and `docs/systems/SPECIES_SYSTEM.m
 
 ## Type
 
-The game uses **Silkscreen** (titles, labels, numbers) and **Chivo** (body copy), since its 0.34–0.36 redesign; the original Outfit / Space Mono are retired. The site's Chogots sections match: Silkscreen for the "CHOGOTS" title and stat values, Chivo for taglines and descriptions (`--f-chogots` in `style.css`, scoped to `.panel--chogots` and `.game-card--chogots`). The rest of the site keeps the studio's Space Grotesk / Pixelify Sans / Silkscreen, as listed in the press kit.
+The game uses **Fredoka SemiBold** (titles, labels, numbers) and **Nunito** (body copy) since v0.63.0, the first phase of its UI v2 redesign; Silkscreen and Chivo are retired, apart from Silkscreen in pixel text inside the room art. The site's Chogots sections match: Fredoka for the "Chogots" title, tagline, species names and stat values, Nunito for descriptions (`--f-chogots` and `--f-chogots-body` in `style.css`, scoped to `.panel--chogots` and `.game-card--chogots`). The logo and key art still have the pixel wordmark. The rest of the site keeps the studio's Space Grotesk / Pixelify Sans / Silkscreen, as listed in the press kit.
 
 ## Genre / Tags
 
@@ -96,7 +96,7 @@ Binaries on the site are copies; the chogots repo holds the sources. Re-copy the
 
 | Asset | Source (chogots repo) | On the site | Status |
 |---|---|---|---|
-| App icon (512×512) | `Assets/Art/Chogots/app_icon.png` | `apps/games.squalr.us/public/press/chogots-app-icon.png` (press kit) | In use |
+| App icon (512×512) | `Assets/Art/Chogots/app_icon.png` | `apps/games.squalr.us/public/press/chogots-app-icon.png` (press kit, and beside the homepage title) | In use |
 | Feature graphic / key art (1024×500) | `store-listing/feature_graphic_1024x500.png` | `apps/games.squalr.us/public/press/chogots-feature-graphic.png` (press kit) | In use |
 | Logo (640×400, transparent, pale wordmark — dark backgrounds only) | `Assets/Art/Chogots/splash_logo.png` | `apps/games.squalr.us/public/press/chogots-logo.png` (press kit) | In use |
 | In-game sprites (species sheets, food, toys, furniture, gems, coins) | `Assets/Art/Chogots/Generated/*.png` (generated from code — `ChogotsItemArt.cs`, `ChogotsSpeciesArt.cs`, etc.) | `apps/games.squalr.us/public/chogots/` — the homepage's species row and the Chogots panel's floating background (`apps/games.squalr.us/src/lib/pixelfield.js`) | In use |
