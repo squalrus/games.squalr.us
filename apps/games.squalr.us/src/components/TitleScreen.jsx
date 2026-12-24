@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import SqualrusMark from './SqualrusMark.jsx';
+import LiveSqualrus from './LiveSqualrus.jsx';
 import { playCoin, playMove, playSelect } from '../lib/arcadeSounds.js';
 
 const GAMES = [
@@ -65,7 +65,7 @@ export default function TitleScreen() {
       </div>
 
       <div className="panel-content">
-        <SqualrusMark size={176} className="hero-mark" />
+        <LiveSqualrus className="hero-mark" />
 
         <h1 className="hero-title">Squalrus</h1>
         <div className="hero-sub" aria-hidden="true">

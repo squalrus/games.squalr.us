@@ -11,6 +11,7 @@ User-visible changes, newest first. Follows [Keep a Changelog](https://keepachan
 - **App icon beside the Chogots title.** It matches the icon in the Spored section. (`src/pages/Home.jsx`, `src/style.css`)
 - **Arrow keys and sounds on the title screen.** Up and down move through "Select game", and Enter picks one. Changing the selection and picking a game each make an arcade sound. (`src/components/TitleScreen.jsx`, `src/lib/arcadeSounds.js`)
 - **More CRT.** The title screen has curved corners, a phosphor grille, a rolling refresh band and a faint flicker on top of its scanlines. The motion is off for visitors who prefer reduced motion. (`src/style.css`)
+- **The squalrus is alive.** On the title screen he now and then blinks, looks around, twitches an ear or wiggles his tail. Click him for a reaction and a noise. He only moves when clicked for visitors who prefer reduced motion. (`src/components/LiveSqualrus.jsx`, `src/lib/arcadeSounds.js`)
 - **An easter egg in the HUD.** (`src/components/TitleScreen.jsx`, `src/lib/arcadeSounds.js`)
 - **Spored game bio.** The source of truth for Spored's copy. (`docs/game-bio-spored.md`)
 

@@ -55,7 +55,8 @@ Outputs static files to `dist/`. The Azure Static Web Apps deploy workflow (`.gi
 | `src/components/SiteHeader.jsx` | Fixed header — brand mark plus nav (homepage section deep links, About, Careers) |
 | `src/components/SiteFooter.jsx` | Shared arcade footer — lockup, legal line, Privacy/Support/Press Kit/email links, 88×31 badges |
 | `src/components/TitleScreen.jsx` | The homepage's arcade title screen: HUD, logo, game menu (arrow keys work) and CRT effect. Its game list is separate from the header's |
-| `src/lib/arcadeSounds.js` | The title screen's synthesized sounds: menu move, select, and the easter egg's coin drop |
+| `src/components/LiveSqualrus.jsx` | The title screen's squalrus, with idle animations and a click reaction |
+| `src/lib/arcadeSounds.js` | The title screen's synthesized sounds: menu move, select, coin drop and squalrus |
 | `src/components/PhoneFrame.jsx` | An app screenshot inside a phone shell, used in the Spored section |
 | `src/components/SporedBackground.jsx` | The hill and mushrooms behind the Spored section |
 | `public/spored/` | Spored's icon and app screenshots, copied from the Spored repo (`blockwise/apps/marketing/src/`) |
