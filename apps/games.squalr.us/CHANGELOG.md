@@ -2,6 +2,18 @@
 
 User-visible changes, newest first. Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format and [semver](https://semver.org/) versioning.
 
+## [0.6.1] — 2026-12-27
+
+### Changed
+
+- **The privacy policy is generic.** Spored and Chogots each have their own policy, so this page now links to them instead of repeating them, and can't drift out of date. It still covers Infinity Space (which collects nothing), this website's Google Analytics and how to contact us. The Support page's wording matches. (Ref R1; `src/pages/Privacy.jsx`, `src/pages/Support.jsx`, `README.md`)
+- **Game bios match the policies.** The Chogots bio gives chogots.com/privacy as its store listing URL, and describes its save uploads and other online data instead of saying there's no cloud save. The Spored bio no longer mentions a summary on our policy page. (`docs/game-bio-chogots.md`, `docs/game-bio-spored.md`)
+- **The backlog has scores, Refs and domains.** Items are ranked and grouped under Privacy & Legal, Games & Content, and Site & Build. (`BACKLOG.md`)
+
+### Added
+
+- **Shared editor and Claude Code settings.** The repo's VS Code window has its own title and colors, and the Runway plugin is enabled for the project. (`.vscode/settings.json`, `.claude/settings.json`)
+
 ## [0.6.0] — 2026-12-24
 
 ### Added

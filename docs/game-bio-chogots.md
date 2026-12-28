@@ -85,10 +85,12 @@ The game uses **Fredoka SemiBold** (titles, labels, numbers) and **Nunito** (bod
 
 ## Legal / Support Links
 
-- **Privacy policy:** <https://games.squalr.us/privacy>
+- **Privacy policy:** <https://chogots.com/privacy> (use this for the Google Play listing; the studio's policy at <https://games.squalr.us/privacy> only links to it)
 - **Support / contact:** <https://games.squalr.us/support> (routes to `games@squalr.us`)
-- Both pages already cover Chogots alongside Infinity Space (`apps/games.squalr.us/src/pages/Privacy.jsx`, `apps/games.squalr.us/src/pages/Support.jsx`) — paste these exact URLs rather than re-typing or guessing a path.
-- Chogots saves locally on-device via Unity's `PlayerPrefs`/persistent data path (see [chogots/docs/SAVE_FORMAT.md](https://github.com/squalrus/chogots/blob/main/docs/SAVE_FORMAT.md)); no account or cloud save exists yet. Share uses Android's share sheet and sends nothing on its own. **Keep this file's claim and the actual code in sync** — if cloud save, ads, or analytics ever ship, this paragraph and the live privacy policy both need to be rewritten before the next release.
+- Sources: `apps/chogots.com/src/pages/Privacy.jsx` and `apps/games.squalr.us/src/pages/Support.jsx` — paste these exact URLs rather than re-typing or guessing a path.
+- **Saves:** the save on the device is the real one (see [chogots/docs/SAVE_FORMAT.md](https://github.com/squalrus/chogots/blob/main/docs/SAVE_FORMAT.md)). While Settings → Online is on (the default), Chogots also uploads a copy to its server (Supabase), at most every 15 minutes and only when it's changed. The upload powers friend visits, the leaderboard and the live yard. **It isn't a backup players can restore:** nothing is downloaded, and moving a save between devices isn't built yet, so don't advertise "cloud saves" as a feature in store copy.
+- **Data collection:** there's no account, no ads and no in-app purchases. While Online is on, Chogots also uploads gameplay events, error reports and basic device info, all under a random anonymous ID. Turning Online off stops the uploads and deletes the online data, apart from an anonymous share of community totals. Declare these uploads in store data-safety forms. Share uses Android's share sheet and sends nothing on its own.
+- **Keep this file's claims, the privacy policy and the actual code in sync.** If restorable saves, accounts or ads ever ship, rewrite these paragraphs and the policy before the release.
 
 ## Asset References
 

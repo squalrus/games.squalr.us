@@ -12,14 +12,14 @@ The animated starfield background is generated entirely on `<canvas>` at load ti
 | `/about` | Studio about page, including the team roster (headshots in `public/team/`, set per role via `photo` in `About.jsx`) |
 | `/careers` | Careers page — no openings, open to collaboration via email |
 | `/press` | Press kit and brand guide — studio facts, game fact sheets, logo SVG downloads (`public/press/`), colors, type. Linked from the footer |
-| `/privacy` | Privacy policy, covering every Squalrus Games title — hosted here for store listing submission (Google Play, Microsoft Partner Center, Steamworks, Nintendo Developer Portal all require a public URL) |
+| `/privacy` | Generic studio privacy policy. Links to Spored's (tryspored.com/privacy) and Chogots' (chogots.com/privacy) own policies, and covers Infinity Space and this website directly — hosted here for store listing submission (Google Play, Microsoft Partner Center, Steamworks, Nintendo Developer Portal all require a public URL) |
 | `/support` | Support/contact page, covering every title — hosted here for the same store listing requirement |
 
 React Router renders these as clean paths (no `.html`, no hash). Azure Static Web Apps needs `staticwebapp.config.json`'s `navigationFallback` to serve `index.html` for any of these paths on a direct load/refresh, since there's no server-side route for them.
 
 ## Adding a new game to the homepage
 
-Add a `<section className="game-section" id="...">` block to `src/pages/Home.jsx` (kicker, headline, tagline, subhead, CTA pill, optional `.stats` row — copy the Chogots section as a template), separated from the previous section by a `<div className="section-divider">`. No routing changes needed — everything lives on `/`. Privacy/Support already speak generically about "our games," so they don't need per-game edits unless a new title's data practices actually differ (accounts, ads, IAP, etc.).
+Add a `<section className="game-section" id="...">` block to `src/pages/Home.jsx` (kicker, headline, tagline, subhead, CTA pill, optional `.stats` row — copy the Chogots section as a template), separated from the previous section by a `<div className="section-divider">`. No routing changes needed — everything lives on `/`. Add the game to the "Our Games" list on Privacy; if it collects data, give it its own policy and link to that rather than describing it here.
 
 ## Develop locally
 
@@ -45,7 +45,7 @@ Outputs static files to `dist/`. The Azure Static Web Apps deploy workflow (`.gi
 | `src/pages/Home.jsx` | Homepage structure and copy — Squalrus Games header plus one section per game |
 | `src/pages/About.jsx` | About route — studio blurb and team roster |
 | `src/pages/Careers.jsx` | Careers route — collaboration contact |
-| `src/pages/Privacy.jsx` | Privacy policy route, covering all games |
+| `src/pages/Privacy.jsx` | Privacy policy route: generic, links to each game's own policy |
 | `src/pages/Support.jsx` | Support/contact route, covering all games |
 | `src/pages/Press.jsx` | Press kit route — studio/game fact sheets, logo downloads, palette, type |
 | `src/components/SqualrusMark.jsx` | The 16×16 pixel squalrus mark (full color, light-ground, and mono variants) |

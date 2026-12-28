@@ -25,7 +25,7 @@ export default function Support() {
       </ul>
 
       <h2>Privacy</h2>
-      <p>See our <Link to="/privacy">Privacy Policy</Link> for details on what data each of our games collects and how to have it deleted.</p>
+      <p>See our <Link to="/privacy">Privacy Policy</Link> for what our games collect, with links to Spored's and Chogots' own policies and how to have your data deleted.</p>
     </DocPage>
   );
 }

@@ -48,7 +48,7 @@ Spored's own type and palette: Baloo 2 (titles) and Nunito (copy), cocoa `#2B1B1
 
 ## Legal / Support Links
 
-- **Privacy policy:** <https://tryspored.com/privacy>. The studio's policy (<https://games.squalr.us/privacy>) has a short summary that links to it, so update that summary if Spored's data practices change.
+- **Privacy policy:** <https://tryspored.com/privacy>. The studio's policy (<https://games.squalr.us/privacy>) only links to it, noting that Spored has accounts and uses location at check-in.
 - **Accounts and location:** checking in needs an account and the device's location. Don't reuse the "no account, no personal data" claims made for the other games.
 
 ## Asset References
