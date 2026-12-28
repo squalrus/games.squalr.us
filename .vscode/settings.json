@@ -1,0 +1,13 @@
+{
+  "workbench.colorCustomizations": {
+    "titleBar.activeBackground": "#b0235f",
+    "titleBar.activeForeground": "#ffffff",
+    "titleBar.inactiveBackground": "#7b1943",
+    "titleBar.inactiveForeground": "#cccccc",
+    "activityBar.background": "#7b1943",
+    "activityBar.foreground": "#2de2e6",
+    "statusBar.background": "#b0235f",
+    "statusBar.foreground": "#ffffff"
+  },
+  "window.title": "🕹️ Squalrus Games — ${activeEditorShort}"
+}

@@ -1,8 +1,55 @@
-# Backlog — games.squalr.us
+# Backlog
+
+Candidates, not commitments. [How scoring, sorting, and shipping work](#backlog-rules)
 
 Tracks future features, improvements, and known bugs for games.squalr.us. Items here are not committed work — they're candidates.
 
-## Shipping a backlog item
+## 🎯 Next up
+
+No open items.
+
+---
+
+## 🧭 By domain
+
+### Privacy & Legal
+
+No open items.
+
+### Games & Content
+
+No open items.
+
+### Site & Build
+
+No open items.
+
+---
+
+## 📝 Open
+
+---
+
+## Backlog rules
+
+### Scoring and order
+
+Items are grouped by primary domain, with one table per domain covering every item type.
+
+- **Score**: (value points × 2) + effort points + 1 for each open item that lists this one under Depends + 20 if Now is set. Higher goes first.
+- **Ref**: a permanent ID such as `R12`, assigned in the order items were added. Never renumber or reuse one.
+- **Type**: feature | improvement | bug | cleanup | known issue | limitation
+- **Effort**: S = single turn (5), M = full session (3), L = a few sessions (1), XL = too big to start; split it first (0)
+- **Value**: H = high user impact (5), M = moderate (3), L = polish / upkeep (1)
+- **Depends**: Ref(s) of other open backlog items that must ship first, or `—`. An item with anything here is blocked.
+- **Now**: a short reason the item can't wait, such as `security`, `broken`, or `due 2027-01-15`; otherwise `—`. If a Now item is blocked, the items blocking it become Now too (`blocks R12`).
+- **Sort rule**: score (high→low), then effort (S→XL), then value (H→L), then number of dependencies (fewest first). Applied within each domain table.
+- **Next up**: the first five unblocked items across all domains, by the same sort rule.
+- **Large items**: L items can be started as they are. Split an XL item into S, M, and L items before starting it, so each piece gets its own score.
+
+After editing by hand, run `/refresh-backlog` to update scores, order, and Next up.
+
+### Shipping a backlog item
 
 1. Branch off `main` named for the site and target version (`squalrus-vX.Y.Z`). Never commit directly to `main`.
 2. Move the entry to this folder's CHANGELOG.md with a version block (date, classification, user-facing summary). Remove it from here.
@@ -11,35 +58,3 @@ Tracks future features, improvements, and known bugs for games.squalr.us. Items 
 5. Bump `version` in this folder's `package.json`.
 6. Run `npm run build` in this folder as the correctness gate.
 7. Commit and push the branch, then open a PR with `gh pr create`. Requires [GitHub CLI](https://cli.github.com) installed and authenticated (`gh auth login`).
-
-## Suggested execution order
-
-- **Effort**: S = single turn, M = full session, L = multi-session
-- **Value**: H = high user impact, M = moderate, L = polish / upkeep
-
-### Features
-
-No open feature items.
-
-### Improvements
-
-| Item | Effort | Value |
-|---|---|---|
-| [Generic privacy policy linking to chogots.com](#generic-privacy-policy-linking-to-chogotscom) | S | M |
-
-### Known issues
-
-No open known issues.
-
-### Limitations
-
-No open limitations.
-
----
-
-## Open
-
-### Generic privacy policy linking to chogots.com
-**Type:** improvement
-**Why** — chogots.com now has its own, Chogots-specific privacy policy, so the full Chogots section here is a second copy that can drift.
-**Notes:** Do this once chogots.com is live. Make `/privacy` generic (no ads in any game; Infinity Space collects nothing; Spored has accounts and its own policy at tryspored.com/privacy, already linked; Chogots has its own policy at chogots.com/privacy, with a link; keep the website's Google Analytics disclosure). Then change the Google Play listing's privacy URL to `https://chogots.com/privacy`. Keep the link here, since the old URL may still be cached in places.
