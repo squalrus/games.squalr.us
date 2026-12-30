@@ -19,9 +19,9 @@ Assets live in [`linkedin/`](linkedin/).
 | Organization size* | `0-1 employees` |
 | Organization type* | `Privately held` (a single-member LLC — not "Self-employed" or "Sole proprietorship") |
 | Logo | [`linkedin/squalrus-linkedin-logo-300.png`](linkedin/squalrus-linkedin-logo-300.png) (300×300; a 400×400 version is also there) |
-| Tagline (100/120) | `Small, focused games from Seattle. A creature that's probably fine. A space shooter that never ends.` |
+| Tagline (95/120) | `Small games from Seattle, taken too far. Nobody asked for the extra bits. We added them anyway.` |
 
-Alternate tagline (106/120): `Independent game studio in Seattle making small, focused games — then finishing them anyway, out of spite.`
+Alternate tagline (93/120): `Independent game studio in Seattle making small games and taking them further than we should.`
 
 Name note: use **Squalrus Games** on LinkedIn, not SQUALRUS GAMES LLC. The legal name is only for places where the entity matters.
 
@@ -36,7 +36,7 @@ Name note: use **Squalrus Games** on LinkedIn, not SQUALRUS GAMES LLC. The legal
 ### Overview / About (max 2,000 chars)
 
 ```text
-Squalrus Games is an independent game studio based in Seattle, Washington. We make small games, try out strange ideas, and build software that no one asked for — then finish it anyway, out of spite.
+Squalrus Games is an independent game studio based in Seattle, Washington. We make small games and take them further than we should. Nobody asked for the extra bits. We add them because they make us happy, and they might make you happy too.
 
 Our games are self-published and deliberately small.
 
@@ -47,6 +47,8 @@ What we're making:
 ▸ Chogots — A pocket creature-care game with a deadpan sense of humor. Feed it, play Gem Match to keep it happy, and check back later. It's probably fine. Pixel art, Android, in open testing on Google Play now.
 
 ▸ Infinity Space — A top-down survival space shooter with procedurally generated sectors. Fight through hostile space, scavenge ship parts to stay fueled and armed, and push as deep as you can before the next sector ends you. In development for Android, Xbox, and Steam.
+
+▸ Num Decode — A number-reading game with German rules, where 21 is “oneandtwenty”. Our smallest game. It still ended up with duels and a daily deck. Free, on the web: numdeco.de
 
 Want to test Chogots? Email games@squalr.us and we'll add you to the list.
 
@@ -79,11 +81,11 @@ Post these a few days apart. Attach an image to each one, because LinkedIn ranks
 ```text
 Squalrus Games is open for business.
 
-We're an independent studio in Seattle that makes small games, tries out strange ideas, and builds software no one asked for — then finishes it anyway, out of spite.
+We're an independent studio in Seattle that makes small games and takes them further than it should. Nobody asked for the extra bits. We add them because they make us happy.
 
 The staff: one person, six job titles. The Head of QA and the Lead Programmer are not currently speaking.
 
-Two games in the works. More on both soon.
+Four games so far. More on all of them soon.
 
 #indiegames #gamedev #pixelart
 ```

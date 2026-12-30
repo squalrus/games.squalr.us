@@ -17,7 +17,7 @@ const TEAM = [
     photo: DEFAULT_PHOTO,
     slug: 'lead-programmer',
     role: 'Lead Programmer',
-    bio: 'Writes all of the code, and therefore all of the bugs. Calls this "vertical integration."',
+    bio: 'Writes all of the code, and therefore all of the bugs. Calls this "vertical integration." Was asked for a logo. Delivered a squalrus that blinks.',
   },
   {
     photo: DEFAULT_PHOTO,
@@ -67,18 +67,20 @@ function Headshot({ photo, role }) {
 export default function About() {
   useSeo({
     title: 'About — Squalrus Games',
-    description: 'Squalrus Games is an independent studio in Seattle, Washington making small games, trying strange ideas, and building software no one asked for.',
+    description: 'Squalrus Games is an independent studio in Seattle, Washington making small games and taking them further than it should, just because.',
     path: '/about',
   });
 
   return (
     <DocPage crumb="Studio" title="About" meta="SQUALRUS GAMES LLC · Seattle, Washington">
 
-      <p>Squalrus Games is an independent studio based in Seattle, Washington. We make small games, try out strange ideas, and build software that no one asked for — then finish it anyway, out of spite.</p>
+      <p>Squalrus Games is an independent studio based in Seattle, Washington. We make small games and take them further than we should. Nobody asked for the extra bits. We add them because they make us happy, and they might make you happy too.</p>
 
-      <p>Our games are self-published and deliberately small. A neighborhood full of mushrooms. A creature that's probably fine. A space shooter that goes on forever. We aim for entertaining, occasionally sarcastic, and fun to play for more than one sitting. If that sounds like a low bar, that's intentional; we like to clear it.</p>
+      <p>Our games are self-published and deliberately small. A neighborhood full of mushrooms. A creature that's probably fine. A space shooter that goes on forever. Numbers spelled out the hard way. We aim for entertaining, occasionally sarcastic, and fun to play for more than one sitting. If that sounds like a low bar, that's intentional; we like to clear it.</p>
 
-      <p>See what we're working on: <Link to="/#spored">Spored</Link>, <Link to="/#chogots">Chogots</Link> and <Link to="/#infinity-space">Infinity Space</Link>.</p>
+      <p>Small doesn't mean we know when to stop. Spored has a mushroom editor with over two million combinations. Chogots sells a Magic Stromboli, and the shop won't say what it does. There are a few more things like that around, including on this website. We'd rather you found them yourself.</p>
+
+      <p>See what we're working on: <Link to="/#spored">Spored</Link>, <Link to="/#chogots">Chogots</Link>, <Link to="/#infinity-space">Infinity Space</Link> and <Link to="/#num-decode">Num Decode</Link>.</p>
 
       <h2>The team</h2>
       <p>A small but dedicated staff, each a specialist in their field.</p>

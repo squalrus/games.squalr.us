@@ -36,7 +36,7 @@ Last synced with the game at **Chogots v0.51.0** (2026-10-14). To catch up after
 
 ### Long (current canonical version, matches `Home.jsx`'s subhead)
 
-> A pocket creature-care game with a deadpan sense of humor. Hatch an egg, find out which species you got, then feed it, pet it, clean up after it and furnish its room. Gem Match pays for all of it. Check back later — it'll still be there, mostly fine.
+> A pocket creature-care game with a deadpan sense of humor. Hatch an egg, find out which species you got, then feed it, pet it, clean up after it and furnish its room. Gem Match pays for all of it. Check back later — it'll still be there, mostly fine. The shop sells a Magic Stromboli. What it does is listed as “???”.
 
 ### Long, expanded (for storefronts with more room)
 
@@ -64,6 +64,10 @@ Counts are from the game's `ActionCatalog.cs` and `docs/systems/SPECIES_SYSTEM.m
 - **Day and night:** a bright Day look from 7am to 7pm, Night otherwise.
 - **Idle-friendly:** offline catch-up and need-based notifications.
 - **Stats across every chogot**, a record of each one, and Share.
+
+## Magic Stromboli
+
+A 100-coin food whose caption in the game's Shop is "???". Mention that it exists, never what it does: finding out is the point. Appears in `Home.jsx` and `About.jsx`.
 
 ## Type
 

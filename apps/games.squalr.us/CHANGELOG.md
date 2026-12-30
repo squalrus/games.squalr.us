@@ -2,6 +2,18 @@
 
 User-visible changes, newest first. Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format and [semver](https://semver.org/) versioning.
 
+## [0.7.0] — 2026-12-30
+
+### Added
+
+- **Num Decode on the homepage.** Our number-reading game at numdeco.de is the "bonus stage" after the three numbered games: a shorter section with an example number, and entries in the header menu and the "Select game" list. It's also in the press kit, About, Support, the search metadata, and the privacy policy, which links to the game's own. (`src/pages/`, `src/components/TitleScreen.jsx`, `src/components/SiteHeader.jsx`, `src/style.css`, `index.html`, `public/num-decode/`, `docs/game-bio-num-decode.md`)
+
+### Changed
+
+- **"Small games, taken too far."** The copy now says what we actually do: add things nobody asked for because they make us happy. It replaces "Small, focused games" and "out of spite" on the title screen, About, the press kit, search descriptions and the LinkedIn copy and cover. Spored's section mentions its mushroom editor, and Chogots' the Magic Stromboli. (`src/components/TitleScreen.jsx`, `src/pages/`, `index.html`, `docs/`)
+- **The header menu collapses at 1220px wide** (was 1080px), to make room for the Num Decode link. (`src/style.css`)
+- **Square corners on the title screen.** The CRT effect no longer rounds the panel's corners. (`src/style.css`)
+
 ## [0.6.1] — 2026-12-27
 
 ### Changed

@@ -7,6 +7,7 @@ const NAV_ITEMS = [
   { to: '/#spored', label: 'Spored' },
   { to: '/#chogots', label: 'Chogots' },
   { to: '/#infinity-space', label: 'Infinity Space' },
+  { to: '/#num-decode', label: 'Num Decode' },
   { to: '/about', label: 'About' },
   { to: '/careers', label: 'Careers' },
 ];

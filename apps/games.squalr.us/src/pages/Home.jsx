@@ -7,6 +7,7 @@ import { useSeo } from '../lib/seo.js';
 
 const SPORED_URL = 'https://tryspored.com/';
 const SPORED_NEIGHBORHOODS_URL = 'https://app.tryspored.com/neighborhoods';
+const NUM_DECODE_URL = 'https://numdeco.de/';
 
 // Real app screens, copied from the Spored repo (blockwise/apps/marketing/src/screenshots). Members'
 // names in them are made up; keep it that way in any retake (blockwise/docs/screenshots/README.md).
@@ -40,7 +41,7 @@ const isAndroid = typeof navigator !== 'undefined' && /android/i.test(navigator.
 export default function Home() {
   useSeo({
     title: 'Squalrus Games',
-    description: 'Squalrus Games makes small, focused games: Spored, a neighborhood check-in game; Chogots, a pixel-art creature-care game for Android; and Infinity Space, a top-down survival space shooter.',
+    description: 'Squalrus Games makes small games and takes them further than they need to go: Spored, Chogots, Infinity Space and Num Decode.',
     path: '/',
   });
 
@@ -65,7 +66,8 @@ export default function Home() {
           <p className="subhead">
             Exploring your neighborhood, as a game. Check in at local cafés, shops and parks to earn
             points and badges, and collect the mushroom that grows at each one. Then take on
-            challenges and climb the leaderboard with your neighbors.
+            challenges and climb the leaderboard with your neighbors. The mushroom editor has over two
+            million combinations, in case you were worried about running out.
           </p>
 
           {/* Focusable so the row can be scrolled by keyboard where it overflows. */}
@@ -131,6 +133,7 @@ export default function Home() {
             A pocket creature-care game with a deadpan sense of humor. Hatch an egg, find out which
             species you got, then feed it, pet it, clean up after it and furnish its room.
             Gem Match pays for all of it. Check back later — it'll still be there, mostly fine.
+            The shop sells a Magic Stromboli. What it does is listed as “???”.
           </p>
 
           <ul className="species" aria-label="The chogot species">
@@ -233,6 +236,42 @@ export default function Home() {
         <div className="hint drag-hint">
           <span aria-hidden="true">✥</span>
           <span>Drag to explore</span>
+        </div>
+      </section>
+
+      {/* A bonus stage rather than Game 04: a smaller game gets a smaller section. */}
+      <section className="panel panel--num-decode" id="num-decode">
+        <div className="game-tag px">Bonus stage</div>
+
+        <div className="panel-content">
+          <div className="kicker">Number-reading game · Web</div>
+
+          <h2 className="headline headline--icon">
+            <img src="/num-decode/icon.svg" alt="" className="headline-icon" width="80" height="80" />
+            <span>Num Deco<span className="nd-accent">de</span></span>
+          </h2>
+
+          <p className="tagline">Read the number. Type the digits.</p>
+
+          <p className="subhead">
+            Read a long number written out in words and type its digits as fast as you can. The words
+            run together and the numbers follow German rules, so 21 is “oneandtwenty”. It's our
+            smallest game. It still ended up with duels, a daily deck and unlockable themes.
+          </p>
+
+          {/* Spelled by the game's own code (numberToWords.ts, English with German rules). */}
+          <p className="nd-example">
+            <span className="nd-words">sevenhundredsevenandseventy<wbr />thousand<wbr />sevenhundredsevenandseventy</span>
+            <span className="nd-digits">777777</span>
+          </p>
+
+          <div className="cta-row">
+            <a className="px-btn px" href={NUM_DECODE_URL} target="_blank" rel="noopener noreferrer">
+              Play at numdeco.de
+            </a>
+          </div>
+
+          <p className="cta-note">Free in your browser, in English or German. No account needed.</p>
         </div>
       </section>
     </div>

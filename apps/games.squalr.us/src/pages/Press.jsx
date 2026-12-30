@@ -9,7 +9,7 @@ const FACTS = [
   ['Developer / publisher', 'SQUALRUS GAMES LLC'],
   ['Based in', 'Seattle, Washington'],
   ['Team', 'One person, six job titles'],
-  ['Games', 'Spored, Chogots, Infinity Space'],
+  ['Games', 'Spored, Chogots, Infinity Space, Num Decode'],
   ['Website', <a key="site" href="https://games.squalr.us/">games.squalr.us</a>],
   ['Press contact', <a key="mail" href="mailto:games@squalr.us?subject=Press">games@squalr.us</a>],
 ];
@@ -57,6 +57,21 @@ const GAMES = [
     ],
     anchor: '/#infinity-space',
   },
+  {
+    tag: 'Bonus stage',
+    name: 'Num Decode',
+    tone: 'num-decode',
+    tagline: 'Read the number. Type the digits.',
+    description: 'A number-reading game with German rules. Read a long number written out in words, type its digits, and try not to think about why 21 is “oneandtwenty”. Play alone, race friends or settle it in a duel.',
+    rows: [
+      ['Genre', 'Casual, word and number — reading and typing'],
+      ['Features', 'Practice, Time Attack, Endless and Duel · a new daily deck · races with friends · build and share decks · themes and sounds to unlock'],
+      ['Platforms', 'Web, on phone or desktop. In English and German'],
+      ['Status', 'Live. Free, no account'],
+      ['Website', <a key="num-decode" href="https://numdeco.de/">numdeco.de</a>],
+    ],
+    anchor: '/#num-decode',
+  },
 ];
 
 // Copied from the chogots repo: store-listing/feature_graphic_1024x500.png and Assets/Art/Chogots/{app_icon,splash_logo}.png.
@@ -88,7 +103,7 @@ const TYPE = [
     name: 'Pixelify Sans',
     href: 'https://fonts.google.com/specimen/Pixelify+Sans',
     use: 'Page titles, section headings, taglines. Sentence case, 500–600.',
-    sample: <span className="type-sample type-sample--pixel">Small, focused games.</span>,
+    sample: <span className="type-sample type-sample--pixel">Small games, taken too far.</span>,
   },
   {
     name: 'Space Grotesk',
@@ -131,20 +146,20 @@ function Swatch({ name, hex, use }) {
 export default function Press() {
   useSeo({
     title: 'Press Kit — Squalrus Games',
-    description: 'Press kit and brand guide for Squalrus Games: studio facts, game fact sheets for Spored, Chogots and Infinity Space, Chogots key art, logo downloads, colors, and type.',
+    description: 'Press kit and brand guide for Squalrus Games: studio facts, game fact sheets for Spored, Chogots, Infinity Space and Num Decode, Chogots key art, logo downloads, colors, and type.',
     path: '/press',
   });
 
   return (
-    <DocPage crumb="Press" title="Press Kit" meta="Brand & press resources · Updated December 24, 2026" wide>
+    <DocPage crumb="Press" title="Press Kit" meta="Brand & press resources · Updated December 30, 2026" wide>
       <p className="lede">Everything you need to write about Squalrus Games: who we are, what we're making, and how to use the squalrus. For anything that isn't here, email <a href="mailto:games@squalr.us?subject=Press">games@squalr.us</a>.</p>
 
       <section className="press-section" aria-labelledby="press-studio">
         <h2 id="press-studio"><span className="section-num">01</span>The studio</h2>
         <div className="press-split">
           <div>
-            <p>Squalrus Games is an independent studio based in Seattle, Washington. We make small games, try out strange ideas, and build software that no one asked for — then finish it anyway, out of spite.</p>
-            <p>Our games are self-published and deliberately small. A neighborhood full of mushrooms. A creature that's probably fine. A space shooter that goes on forever. What each one collects, if anything, is in our <Link to="/privacy">privacy policy</Link>.</p>
+            <p>Squalrus Games is an independent studio based in Seattle, Washington. We make small games and take them further than we should. Nobody asked for the extra bits. We add them because they make us happy, and they might make you happy too.</p>
+            <p>Our games are self-published and deliberately small. A neighborhood full of mushrooms. A creature that's probably fine. A space shooter that goes on forever. Numbers spelled out the hard way. What each one collects, if anything, is in our <Link to="/privacy">privacy policy</Link>.</p>
           </div>
           <dl className="fact-sheet">
             {FACTS.map(([label, value]) => (
@@ -293,6 +308,7 @@ export default function Press() {
           <li><b>Spored</b>, one word, capital S. The site is tryspored.com.</li>
           <li><b>Chogots</b>, one word. A single creature is a chogot.</li>
           <li><b>Infinity Space</b>, two words, never “InfinitySpace”.</li>
+          <li><b>Num Decode</b>, two words. The site is numdeco.de.</li>
           <li>The name is a squirrel and a walrus. So is the logo.</li>
         </ul>
       </section>

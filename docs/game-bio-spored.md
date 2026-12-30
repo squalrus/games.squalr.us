@@ -33,11 +33,12 @@ Last synced with the app at **Spored v0.123.1** (2026-12-24).
 
 ### Long (matches `Home.jsx`'s subhead)
 
-> Exploring your neighborhood, as a game. Check in at local cafés, shops and parks to earn points and badges, and collect the mushroom that grows at each one. Then take on challenges and climb the leaderboard with your neighbors.
+> Exploring your neighborhood, as a game. Check in at local cafés, shops and parks to earn points and badges, and collect the mushroom that grows at each one. Then take on challenges and climb the leaderboard with your neighbors. The mushroom editor has over two million combinations, in case you were worried about running out.
 
 ## Facts to recheck when syncing
 
 - **12 live neighborhoods**, all in Seattle: Phinneywood, Bitter Lake, Broadview, Crown Hill, Fremont, Green Lake, Licton Springs, Maple Leaf, North Beach/Blue Ridge, Wallingford, West Woodland, Whittier Heights. The source is `LIVE_NEIGHBORHOODS` in `blockwise/apps/marketing/src/app/page.tsx`. The count appears in `Home.jsx`, `Press.jsx` and [linkedin.md](linkedin.md).
+- **Mushroom editor:** members can design their own mushroom avatar. "Over two million combinations" is 2,369,250: 10 shapes, 9 cap colors, and 9 colors each for stalk, background and spots, with 0 to 6 spots in 6 shapes (`packages/types/src/mushroom.ts`). Appears in `Home.jsx` and `About.jsx`.
 - **Status:** live, labelled beta in the app's footer.
 - **Platform:** a web app that can be added to a phone's home screen. Not in any app store.
 - **Price:** free to play. The only purchase is an optional one-time upgrade for neighborhood admins.
