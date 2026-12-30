@@ -7,6 +7,7 @@ const GAMES = [
   { to: '/#spored', name: 'Spored', platforms: 'Web · Live beta' },
   { to: '/#chogots', name: 'Chogots', platforms: 'Android · Testing' },
   { to: '/#infinity-space', name: 'Infinity Space', platforms: 'Android · Xbox · Steam' },
+  { to: '/#num-decode', name: 'Num Decode', platforms: 'Web · Bonus stage' },
 ];
 
 const MAX_CREDITS = 99;
@@ -85,8 +86,8 @@ export default function TitleScreen() {
           <span className="rule"></span>
         </div>
 
-        <p className="hero-tagline">Small, focused games.</p>
-        <p className="subhead">We make small games and finish them. Pick one below to see what we're working on.</p>
+        <p className="hero-tagline">Small games, taken too far.</p>
+        <p className="subhead">We make small games, then keep adding things nobody asked for, just because they make us happy. Pick one below.</p>
 
         <div className="select-frame px">
           <nav className="select-menu px" aria-label="Games">

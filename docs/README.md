@@ -9,6 +9,7 @@ This plan is split across documents in this folder:
 
 - [Game Bio](game-bio-infinity-space.md) — source of truth for name, tagline, short/long descriptions, asset references, legal links
 - [Spored Game Bio](game-bio-spored.md) — the same source of truth for Spored, which is a web app and not part of this release plan
+- [Num Decode Game Bio](game-bio-num-decode.md) — the same for Num Decode, also a web game outside this release plan
 - [Business Entity](business-entity.md) — LLC vs. individual, current registration status
 - [Android](android.md)
 - [Xbox](xbox.md)
